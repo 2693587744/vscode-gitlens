@@ -73,200 +73,65 @@
 		},
 		"gitlens.agents.allowPermission": {
 			"label": "Allow",
-			"icon": "$(check)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+resolvable\\b)(?!.*?\\b\\+plan\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_resolve",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(check)"
 		},
 		"gitlens.agents.alwaysAllowPermission": {
 			"label": "Always Allow",
-			"icon": "$(check-all)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+resolvable\\b)(?=.*?\\b\\+alwaysallow\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_resolve",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(check-all)"
 		},
 		"gitlens.agents.approvePlan": {
 			"label": "Approve Plan",
-			"icon": "$(check)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+resolvable\\b)(?=.*?\\b\\+plan\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_resolve",
-						"order": 4
-					}
-				]
-			}
+			"icon": "$(check)"
 		},
 		"gitlens.agents.archiveSession": {
 			"label": "Archive Session",
-			"icon": "$(archive)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+ended\\b)(?=.*?\\b\\+archivable\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "9_manage",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(archive)"
 		},
 		"gitlens.agents.copyLastPrompt": {
 			"label": "Copy Last Prompt",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+prompt\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.agents.copySessionId": {
 			"label": "Copy Session ID",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.agents.denyPermission": {
 			"label": "Deny",
-			"icon": "$(close)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+resolvable\\b)(?!.*?\\b\\+plan\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_resolve",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(close)"
 		},
 		"gitlens.agents.focusSessionWorktreeInGraph": {
 			"label": "Focus in Commit Graph",
-			"icon": "$(target)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId == claudeVSCodePanel && gitlens:agents:enabled",
-						"group": "navigation",
-						"order": 1
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == claudeVSCodePanel && gitlens:agents:enabled",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(target)"
 		},
 		"gitlens.agents.installHooks": {
-			"label": "Install GitKraken Hooks for All AI Agents",
-			"commandPalette": "gitlens:enabled && !gitlens:hasVirtualFolders && gitlens:agents:enabled"
+			"label": "Install GitKraken Hooks for All AI Agents"
 		},
 		"gitlens.agents.installHooksForAgent": {
 			"label": "Install GitKraken Hooks for Agent"
 		},
 		"gitlens.agents.openPlanFile": {
 			"label": "View Plan",
-			"icon": "$(tasklist)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+plan\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "2_plan",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(tasklist)"
 		},
 		"gitlens.agents.openSession": {
 			"label": "Open Agent Session",
-			"icon": "$(robot)",
-			"commandPalette": "gitlens:enabled && !gitlens:hasVirtualFolders && gitlens:agents:enabled",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+live\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "3_open",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(robot)"
 		},
 		"gitlens.agents.openSessionWorktreeInNewWindow": {
 			"label": "Open in New Window",
-			"icon": "$(empty-window)",
-			"menus": {
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == claudeVSCodePanel && gitlens:agents:enabled",
-						"group": "2_gitlens",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(empty-window)"
 		},
 		"gitlens.agents.openWorktree": {
 			"label": "Open Worktree",
-			"icon": "$(window)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+worktree\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "4_worktree",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(window)"
 		},
 		"gitlens.agents.openWorktreeInNewWindow": {
 			"label": "Open Worktree in New Window",
-			"icon": "$(empty-window)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+worktree\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "4_worktree",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(empty-window)"
 		},
 		"gitlens.agents.rejectPlan": {
 			"label": "Reject Plan",
-			"icon": "$(close)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+resolvable\\b)(?=.*?\\b\\+plan\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_resolve",
-						"order": 5
-					}
-				]
-			}
+			"icon": "$(close)"
 		},
 		"gitlens.agents.resumeSession": {
 			"label": "Resume Session",
@@ -274,462 +139,153 @@
 		},
 		"gitlens.agents.resumeSessionInExtension": {
 			"label": "Resume in Extension",
-			"icon": "$(extensions)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+ended\\b)(?=.*?\\b\\+resumableInExtension\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "3_open",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(extensions)"
 		},
 		"gitlens.agents.resumeSessionInTerminal": {
 			"label": "Resume in Terminal",
-			"icon": "$(terminal)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:agent-session\\b(?=.*?\\b\\+ended\\b)(?=.*?\\b\\+resumable\\b)/ && !listMultiSelection && gitlens:agents:enabled && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "3_open",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(terminal)"
 		},
 		"gitlens.agents.showSessionWorktreeInGraph": {
 			"label": "Open in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId == claudeVSCodePanel && gitlens:agents:enabled",
-						"group": "navigation",
-						"order": 2
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == claudeVSCodePanel && gitlens:agents:enabled",
-						"group": "2_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.agents.switchDefaultAgent": {
 			"label": "Switch Default Agent...",
-			"icon": "$(arrow-swap)",
-			"commandPalette": "gitlens:enabled && !gitlens:hasVirtualFolders"
+			"icon": "$(arrow-swap)"
 		},
 		"gitlens.agents.uninstallHooks": {
-			"label": "Uninstall GitKraken Hooks for All AI Agents",
-			"commandPalette": "gitlens:enabled && !gitlens:hasVirtualFolders && gitlens:agents:enabled"
+			"label": "Uninstall GitKraken Hooks for All AI Agents"
 		},
 		"gitlens.agents.uninstallHooksForAgent": {
 			"label": "Uninstall GitKraken Hooks for Agent"
 		},
 		"gitlens.ai.autoRebase": {
-			"label": "Auto-Rebase...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Auto-Rebase..."
 		},
 		"gitlens.ai.autoRebase.undo": {
 			"label": "Undo Auto-Rebase"
 		},
 		"gitlens.ai.autoRebaseStack": {
-			"label": "Auto-Rebase Stacked Pull Requests...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Auto-Rebase Stacked Pull Requests..."
 		},
 		"gitlens.ai.connectAgents": {
-			"label": "Connect AI Agents (Install MCP and Hooks)",
-			"commandPalette": "!gitlens:untrusted && gitlens:gk:cli:installed"
+			"label": "Connect AI Agents (Install MCP and Hooks)"
 		},
 		"gitlens.ai.continueRebase": {
-			"label": "Continue with Auto-Rebase",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Continue with Auto-Rebase"
 		},
 		"gitlens.ai.continueRebase:views": {
 			"label": "Continue with Auto-Rebase",
-			"icon": "$(gitlens-continue-sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:paused-operation:rebase\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(gitlens-continue-sparkle)"
 		},
 		"gitlens.ai.enable": {
-			"label": "Enable AI Features...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:gk:organization:ai:enabled"
+			"label": "Enable AI Features..."
 		},
 		"gitlens.ai.explainBranch": {
-			"label": "Explain Branch Changes...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Explain Branch Changes..."
 		},
 		"gitlens.ai.explainBranch:graph": {
 			"label": "Explain Branch Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 5
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainBranch:views": {
 			"label": "Explain Branch Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:branch\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 5
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainCommit": {
-			"label": "Explain Commit Changes...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Explain Commit Changes..."
 		},
 		"gitlens.ai.explainCommit:graph": {
 			"label": "Explain Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainCommit:views": {
 			"label": "Explain Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainStash": {
-			"label": "Explain Stash Changes...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Explain Stash Changes..."
 		},
 		"gitlens.ai.explainStash:graph": {
 			"label": "Explain Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:stash\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainStash:views": {
 			"label": "Explain Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:stash\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainUnpushed:graph": {
 			"label": "Explain Unpushed Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+ahead\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 20
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+ahead\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 4
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainUnpushed:views": {
 			"label": "Explain Unpushed Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:branch\\b(?=.*?\\b\\+ahead\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 20
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+ahead\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 4
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainWip": {
-			"label": "Explain Working Changes...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Explain Working Changes..."
 		},
 		"gitlens.ai.explainWip:graph": {
 			"label": "Explain Working Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+working\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.explainWip:views": {
 			"label": "Explain Working Changes",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:uncommitted\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "3_gitlens_ai",
-						"order": 10
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+working\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.feedback.helpful": {
 			"label": "Helpful",
-			"icon": "$(thumbsup)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "resourceScheme == gitlens-ai-markdown && resource not in gitlens:tabs:ai:helpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && activeCustomEditorId == vscode.markdown.preview.editor",
-						"group": "navigation",
-						"order": 1
-					},
-					{
-						"when": "resourceScheme == untitled && resource in gitlens:tabs:ai:changelog && resource not in gitlens:tabs:ai:helpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && resourceLangId == markdown",
-						"group": "navigation",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(thumbsup)"
 		},
 		"gitlens.ai.feedback.helpful.chosen": {
 			"label": "Helpful",
-			"icon": "$(thumbsup-filled)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "resourceScheme == gitlens-ai-markdown && resource in gitlens:tabs:ai:helpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && activeCustomEditorId == vscode.markdown.preview.editor",
-						"group": "navigation",
-						"order": 1
-					},
-					{
-						"when": "resourceScheme == untitled && resource in gitlens:tabs:ai:changelog && resource in gitlens:tabs:ai:helpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && resourceLangId == markdown",
-						"group": "navigation",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(thumbsup-filled)"
 		},
 		"gitlens.ai.feedback.unhelpful": {
 			"label": "Unhelpful",
-			"icon": "$(thumbsdown)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "resourceScheme == gitlens-ai-markdown && resource not in gitlens:tabs:ai:unhelpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && activeCustomEditorId == vscode.markdown.preview.editor",
-						"group": "navigation",
-						"order": 2
-					},
-					{
-						"when": "resourceScheme == untitled && resource in gitlens:tabs:ai:changelog && resource not in gitlens:tabs:ai:unhelpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && resourceLangId == markdown",
-						"group": "navigation",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(thumbsdown)"
 		},
 		"gitlens.ai.feedback.unhelpful.chosen": {
 			"label": "Unhelpful",
-			"icon": "$(thumbsdown-filled)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "resourceScheme == gitlens-ai-markdown && resource in gitlens:tabs:ai:unhelpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && activeCustomEditorId == vscode.markdown.preview.editor",
-						"group": "navigation",
-						"order": 2
-					},
-					{
-						"when": "resourceScheme == untitled && resource in gitlens:tabs:ai:changelog && resource in gitlens:tabs:ai:unhelpful && config.gitlens.telemetry.enabled && config.telemetry.telemetryLevel != off && resourceLangId == markdown",
-						"group": "navigation",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(thumbsdown-filled)"
 		},
 		"gitlens.ai.generateChangelog": {
-			"label": "Generate Changelog...",
-			"commandPalette": "gitlens:enabled && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Generate Changelog..."
 		},
 		"gitlens.ai.generateChangelog:views": {
 			"label": "Generate Changelog",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:compare:results:commits\\b/ && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "inline",
-						"order": 98
-					},
-					{
-						"when": "viewItem =~ /gitlens:compare:results:commits\\b/ && !listMultiSelection && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "4_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.generateChangelogFrom:graph": {
 			"label": "Generate Changelog...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(branch|tag)\\b/ && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 5
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.generateChangelogFrom:views": {
 			"label": "Generate Changelog...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:(branch|tag)\\b/ && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 5
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.generateChangelogFromCommits:graph": {
 			"label": "Generate Changelog",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b/ && listMultiSelection && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 10
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.generateCommitMessage": {
-			"label": "Generate Commit Message",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Generate Commit Message"
 		},
 		"gitlens.ai.generateCommitMessage:scm": {
 			"label": "Generate Commit Message with GitLens",
-			"icon": "$(sparkle)",
-			"menus": {
-				"git.commit": [
-					{
-						"when": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed && config.gitlens.menus.scmRepository.generateCommitMessage",
-						"group": "4_gitlens",
-						"order": 2
-					}
-				],
-				"gitlens/scm/title/ai": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:readonly && !gitlens:untrusted",
-						"group": "1_gitlens",
-						"order": 1
-					}
-				],
-				"scm/title": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed && config.gitlens.menus.scmRepository.generateCommitMessage",
-						"group": "2_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.mcp.install": {
-			"label": "Install GitKraken MCP Server",
-			"commandPalette": "!gitlens:untrusted && !gitlens:gk:cli:installed"
+			"label": "Install GitKraken MCP Server"
 		},
 		"gitlens.ai.mcp.installForAgent": {
 			"label": "Install GitKraken MCP for Agent"
 		},
 		"gitlens.ai.mcp.installForAllAgents": {
-			"label": "Connect GitKraken MCP to All Detected Agents",
-			"commandPalette": "!gitlens:untrusted && gitlens:gk:cli:installed"
+			"label": "Connect GitKraken MCP to All Detected Agents"
 		},
 		"gitlens.ai.mcp.reinstall": {
-			"label": "Reinstall GitKraken MCP Server",
-			"commandPalette": "!gitlens:untrusted && gitlens:gk:cli:installed"
+			"label": "Reinstall GitKraken MCP Server"
 		},
 		"gitlens.ai.mcp.uninstallForAgent": {
 			"label": "Uninstall GitKraken MCP for Agent"
@@ -738,163 +294,58 @@
 			"label": "Get More AI Credits"
 		},
 		"gitlens.ai.recomposeBranch": {
-			"label": "Recompose Commits...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Recompose Commits..."
 		},
 		"gitlens.ai.recomposeBranch:graph": {
 			"label": "Recompose Commits...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+remote\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions_1",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions_1",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.recomposeBranch:views": {
 			"label": "Recompose Commits...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:branch\\b(?!.*?\\b\\+remote\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions_1",
-						"order": 2
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions_1",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.recomposeFromCommit": {
-			"label": "Recompose Commits from Here...",
-			"commandPalette": "false && gitlens:enabled"
+			"label": "Recompose Commits from Here..."
 		},
 		"gitlens.ai.recomposeFromCommit:graph": {
 			"label": "Recompose Commits from Here...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+unique\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions",
-						"order": 13
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.recomposeFromCommit:views": {
 			"label": "Recompose Commits from Here...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_actions",
-						"order": 7
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.recomposeSelectedCommits": {
-			"label": "Recompose Selected Commits...",
-			"commandPalette": "false && gitlens:enabled"
+			"label": "Recompose Selected Commits..."
 		},
 		"gitlens.ai.recomposeSelectedCommits:graph": {
 			"label": "Recompose Selected Commits...",
-			"icon": "$(sparkle)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+unique\\b)/ && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed && listContiguousSelection && listUniqueBranchSelection",
-						"group": "1_gitlens_actions",
-						"order": 14
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens.ai.resolveAllConflicts:graph": {
 			"label": "Resolve Conflicts...",
-			"icon": "$(gitlens-merge)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b(?=.*?\\+hasConflicts\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens",
-						"order": 0
-					}
-				]
-			}
+			"icon": "$(gitlens-merge)"
 		},
 		"gitlens.ai.resolveConflicts": {
-			"label": "Resolve Conflicts...",
-			"commandPalette": "gitlens:enabled && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed"
+			"label": "Resolve Conflicts..."
 		},
 		"gitlens.ai.resolveConflicts:graph": {
 			"label": "Resolve Conflicts...",
-			"icon": "$(gitlens-merge)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:file\\b(?=.*?\\+conflict\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_conflict",
-						"order": 0
-					}
-				]
-			}
+			"icon": "$(gitlens-merge)"
 		},
 		"gitlens.ai.resolveConflicts:views": {
 			"label": "Resolve Conflicts...",
-			"icon": "$(gitlens-merge)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:file\\b(?=.*?\\b\\+conflicted\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed",
-						"group": "1_gitlens_ai",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(gitlens-merge)"
 		},
 		"gitlens.ai.resolveConflicts.multi:graph": {
 			"label": "Resolve Conflicts...",
-			"icon": "$(gitlens-merge)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItemsUnion =~ /gitlens:file\\b(?=.*?\\+conflict\\b)/ && listMultiSelection && !gitlens:readonly && !gitlens:untrusted && gitlens:ai:allowed && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_conflict",
-						"order": 0
-					}
-				]
-			}
+			"icon": "$(gitlens-merge)"
 		},
 		"gitlens.ai.switchProvider": {
-			"label": "Switch AI Provider/Model...",
-			"commandPalette": "gitlens:enabled && gitlens:ai:allowed"
+			"label": "Switch AI Provider/Model..."
 		},
 		"gitlens.ai.switchProvider:scm": {
-			"label": "Switch GitLens AI Provider/Model...",
-			"menus": {
-				"gitlens/scm/title/ai": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && gitlens:ai:allowed",
-						"group": "9_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"label": "Switch GitLens AI Provider/Model..."
 		},
 		"gitlens.annotations.nextChange": {
 			"label": "Next Change",
@@ -3312,8 +2763,7 @@
 			]
 		},
 		"gitlens.gk.switchOrganization": {
-			"label": "Switch Organization...",
-			"commandPalette": "gitlens:gk:hasOrganizations"
+			"label": "Switch Organization..."
 		},
 		"gitlens.graph.addAuthor": {
 			"label": "Add as Co-author",
@@ -6625,53 +6075,35 @@
 			"label": "Connect Integrations..."
 		},
 		"gitlens.plus.cloudIntegrations.manage": {
-			"label": "Manage Integrations...",
-			"commandPalette": "gitlens:plus"
+			"label": "Manage Integrations..."
 		},
 		"gitlens.plus.hide": {
-			"label": "Hide Pro Features",
-			"commandPalette": "config.gitlens.plusFeatures.enabled"
+			"label": "Hide Pro Features"
 		},
 		"gitlens.plus.login": {
-			"label": "Sign In to GitKraken...",
-			"commandPalette": "!gitlens:plus",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:message:signin",
-						"group": "inline",
-						"order": 1
-					}
-				]
-			}
+			"label": "Sign In to GitKraken..."
 		},
 		"gitlens.plus.logout": {
-			"label": "Sign Out of GitKraken",
-			"commandPalette": true
+			"label": "Sign Out of GitKraken"
 		},
 		"gitlens.plus.manage": {
-			"label": "Manage Your Account...",
-			"commandPalette": "gitlens:plus"
+			"label": "Manage Your Account..."
 		},
 		"gitlens.plus.reactivateProTrial": {
-			"label": "Reactivate Pro Trial",
-			"commandPalette": "gitlens:plus:state == 5"
+			"label": "Reactivate Pro Trial"
 		},
 		"gitlens.plus.referFriend": {
-			"label": "Refer a friend",
-			"commandPalette": "gitlens:plus:state == 6"
+			"label": "Refer a friend"
 		},
 		"gitlens.plus.refreshRepositoryAccess": {
 			"label": "Refresh Repository Access",
 			"commandPalette": "gitlens:enabled"
 		},
 		"gitlens.plus.restore": {
-			"label": "Restore Pro Features",
-			"commandPalette": "!config.gitlens.plusFeatures.enabled"
+			"label": "Restore Pro Features"
 		},
 		"gitlens.plus.signUp": {
-			"label": "Sign Up for GitKraken...",
-			"commandPalette": "!gitlens:plus"
+			"label": "Sign Up for GitKraken..."
 		},
 		"gitlens.plus.simulate.ai": {
 			"label": "Simulate AI Provider (Debugging)",
@@ -6682,12 +6114,10 @@
 			"commandPalette": "gitlens:enabled && gitlens:debugging"
 		},
 		"gitlens.plus.upgrade": {
-			"label": "Upgrade to Pro...",
-			"commandPalette": true
+			"label": "Upgrade to Pro..."
 		},
 		"gitlens.plus.validate": {
-			"label": "Refresh Account",
-			"commandPalette": "gitlens:plus"
+			"label": "Refresh Account"
 		},
 		"gitlens.pruneRemote:graph": {
 			"label": "Prune",
@@ -7545,8 +6975,7 @@
 			}
 		},
 		"gitlens.showAccountView": {
-			"label": "Show Account in Settings",
-			"commandPalette": true
+			"label": "Show Account in Settings"
 		},
 		"gitlens.showBranchesView": {
 			"label": "Show Branches View",
@@ -21335,16 +20764,7 @@
 		},
 		"gitlens/scm/title/ai": {
 			"label": "GitLens",
-			"icon": "$(sparkle)",
-			"menus": {
-				"scm/title": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && gitlens:ai:allowed",
-						"group": "navigation",
-						"order": -3
-					}
-				]
-			}
+			"icon": "$(sparkle)"
 		},
 		"gitlens/share": {
 			"label": "Share",

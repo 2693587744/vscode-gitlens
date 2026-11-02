@@ -1,6 +1,7 @@
 import type { MessageItem, Uri } from 'vscode';
 import { l10n, window } from 'vscode';
 import { getNumericFormat } from '@gitlens/utils/date.js';
+import { accountsEnabled } from '../../../../constants.customization.js';
 import { proTrialLengthInDays } from '../../../../constants.subscription.js';
 import type { Source } from '../../../../constants.telemetry.js';
 import type { Container } from '../../../../container.js';
@@ -11,6 +12,9 @@ import type { DirectiveQuickPickItem } from '../../../../quickpicks/items/direct
 import { createDirectiveQuickPickItem, Directive } from '../../../../quickpicks/items/directive.js';
 
 export async function ensureAccount(container: Container, title: string, source: Source): Promise<boolean> {
+	// Customization build: accounts are removed, so nothing can require one
+	if (!accountsEnabled) return true;
+
 	while (true) {
 		const subscription = await container.subscription.getSubscription();
 		if (subscription.account?.verified === false) {
@@ -73,6 +77,9 @@ export async function ensureAccountQuickPick(
 	source: Source,
 	silent?: boolean,
 ): Promise<boolean> {
+	// Customization build: accounts are removed, so nothing can require one
+	if (!accountsEnabled) return true;
+
 	while (true) {
 		const account = (await container.subscription.getSubscription()).account;
 		if (account?.verified === true) break;
@@ -135,6 +142,9 @@ export async function ensureFeatureAccess(
 	source: Source,
 	repoPath?: string | Uri,
 ): Promise<boolean> {
+	// Customization build: nothing is gated by plan, so never prompt to upgrade or sign in
+	if (!accountsEnabled) return true;
+
 	if (!(await ensureAccount(container, title, source))) return false;
 
 	while (true) {

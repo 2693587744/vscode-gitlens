@@ -1,6 +1,7 @@
 import type { MessageItem } from 'vscode';
 import { l10n, window } from 'vscode';
 import { getNumericFormat } from '@gitlens/utils/date.js';
+import { accountsEnabled } from '../../../../constants.customization.js';
 import { proTrialLengthInDays } from '../../../../constants.subscription.js';
 import type { Source } from '../../../../constants.telemetry.js';
 import type { Container } from '../../../../container.js';
@@ -9,6 +10,9 @@ import { getContext } from '../../../../system/-webview/context.js';
 import { isSubscriptionPaidPlan } from '../subscription.utils.js';
 
 export function arePlusFeaturesEnabled(): boolean {
+	// Customization build: there is no plan to gate on, so plus features are always enabled
+	if (!accountsEnabled) return true;
+
 	const enabled = configuration.get('plusFeatures.enabled', undefined, true);
 	return enabled ? true : !getContext('gitlens:plus:disabled');
 }
@@ -32,6 +36,9 @@ export async function ensurePlusFeaturesEnabled(): Promise<boolean> {
 }
 
 export async function ensurePaidPlan(container: Container, title: string, source: Source): Promise<boolean> {
+	// Customization build: nothing is gated by plan, so never prompt to upgrade or sign in
+	if (!accountsEnabled) return true;
+
 	while (true) {
 		const subscription = await container.subscription.getSubscription();
 		if (subscription.account?.verified === false) {

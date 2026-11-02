@@ -70,6 +70,7 @@ import type { ResourceUsage } from '@gitlens/utils/resourceUsage.js';
 import { VisitedPathsTrie } from '@gitlens/utils/trie.js';
 import { areUrisEqual, coerceUri, getRepositoryKey } from '@gitlens/utils/uri.js';
 import { resetAvatarCache } from '../avatars.js';
+import { accountsEnabled } from '../constants.customization.js';
 import { Schemes } from '../constants.js';
 import type { Container } from '../container.js';
 import { AccessDeniedError, ProviderNotFoundError, ProviderNotSupportedError } from '../errors.js';
@@ -1040,6 +1041,13 @@ export class GitProviderService implements UnifiedDisposable {
 
 		if (this.container.telemetry.enabled) {
 			queueMicrotask(() => void this.visibility());
+		}
+
+		// Customization build: accounts, plans, and trials are removed, so nothing is gated by plan or
+		// repository visibility. Returns the same shape the paid-plan path below returns, which every
+		// consumer already handles.
+		if (!accountsEnabled) {
+			return { allowed: true, subscription: { current: subscription } };
 		}
 
 		const plan = subscription.plan.effective.id;

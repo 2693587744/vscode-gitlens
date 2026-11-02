@@ -37,6 +37,7 @@ import { pauseOnCancelOrTimeout } from '@gitlens/utils/promise.js';
 import { satisfies } from '@gitlens/utils/version.js';
 import type { CoreColors } from '../../constants.colors.js';
 import type { GlCommands } from '../../constants.commands.js';
+import { accountsEnabled } from '../../constants.customization.js';
 import { urls } from '../../constants.js';
 import type { StoredFeaturePreviewUsagePeriod } from '../../constants.storage.js';
 import {
@@ -1538,6 +1539,10 @@ export class SubscriptionService implements Disposable {
 	}
 
 	private getStoredFeaturePreview(feature: FeaturePreviews): FeaturePreview {
+		// Customization build: nothing is gated, so the signed-out feature preview (which only exists to
+		// run a gated feature on a private repo) never applies — any previously stored window is ignored
+		if (!accountsEnabled) return { feature: feature, usages: [] };
+
 		return {
 			feature: feature,
 			usages: this.container.storage.get(`plus:preview:${feature}:usages`, []),

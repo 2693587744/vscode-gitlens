@@ -28,6 +28,7 @@ import { GitCodeLensController } from './codelens/codeLensController.js';
 import type { ToggleFileAnnotationCommandArgs } from './commands/toggleFileAnnotations.js';
 import type { DateSource, DateStyle, Mode } from './config.js';
 import type { GlCommands } from './constants.commands.js';
+import { aiEnabled } from './constants.customization.js';
 import { extensionPrefix } from './constants.js';
 import { MarkdownContentProvider } from './documents/markdown.js';
 import { EventBus } from './eventBus.js';
@@ -444,7 +445,8 @@ export class Container {
 	private updateAiStatus(): void {
 		// Visibility gate: require a CONFIRMED org state so AI/agent commands don't flash on before org
 		// settings load. `ai.orgEnabled` stays fail-open (defaults true) for runtime feature-access checks.
-		const allowed = this.ai.enabled && getContext('gitlens:gk:organization:ai:enabled') === true;
+		// The customization build removes AI entirely, so this is always false.
+		const allowed = aiEnabled && this.ai.enabled && getContext('gitlens:gk:organization:ai:enabled') === true;
 		void setContext('gitlens:ai:allowed', allowed);
 
 		const providers = allowed ? getAgentSessionProviders(this) : [];

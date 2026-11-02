@@ -4,6 +4,7 @@ import type { GitPausedOperationStatus } from '@gitlens/git/models/pausedOperati
 import { uncommitted } from '@gitlens/git/models/revision.js';
 import { getReferenceLabel } from '@gitlens/git/utils/reference.utils.js';
 import { getRepositoryKey } from '@gitlens/utils/uri.js';
+import { autoOpenPausedOperationInGraph } from '../../constants.customization.js';
 import type { Source } from '../../constants.telemetry.js';
 import type { Container } from '../../container.js';
 import { getFeaturePreviewStatus } from '../../features.js';
@@ -299,6 +300,9 @@ export interface ShowPausedOperationStatusOptions {
  * Surfaces a paused operation (merge/rebase/cherry-pick/revert) in a single, consistent place:
  * the Graph's WIP details (which renders the paused-op/conflict banner), except for a paused
  * rebase when the graph is gated — then the rebase editor, since it's the only usable surface.
+ *
+ * In this customization build `autoOpenPausedOperationInGraph` is off, so a conflict (merge,
+ * cherry-pick, revert) stays in the editor and only a paused rebase still auto-opens its rebase editor.
  */
 export async function showPausedOperationStatus(
 	container: Container,
@@ -313,11 +317,15 @@ export async function showPausedOperationStatus(
 	if (status == null) return;
 
 	const toGraph =
-		options?.fromRebaseEditor || status.type !== 'rebase' || (await isGraphAccessible(container, repoPath));
+		autoOpenPausedOperationInGraph &&
+		(options?.fromRebaseEditor || status.type !== 'rebase' || (await isGraphAccessible(container, repoPath)));
 	if (toGraph) {
 		revealPausedOperationInGraph(repoPath, options?.source);
 		return;
 	}
+
+	// A paused rebase still has a dedicated surface; the other paused operations have none without the Graph
+	if (status.type !== 'rebase') return;
 
 	await openRebaseEditor(container, repoPath);
 }

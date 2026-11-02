@@ -59,6 +59,7 @@ import { getScopedLogger } from '@gitlens/utils/logger.scoped.js';
 import type { Deferred } from '@gitlens/utils/promise.js';
 import { getSettledValue, getSettledValues } from '@gitlens/utils/promise.js';
 import { PromiseCache } from '@gitlens/utils/promiseCache.js';
+import { aiEnabled } from '../../constants.customization.js';
 import type { Source, TelemetryEvents } from '../../constants.telemetry.js';
 import type { Container } from '../../container.js';
 import {
@@ -510,6 +511,9 @@ export class AIProviderService implements AIService, Disposable {
 
 	/** Whether the user has enabled AI features (`gitlens.ai.enabled` setting). */
 	get enabled(): boolean {
+		// Customization build: AI is removed, so it is never enabled
+		if (!aiEnabled) return false;
+
 		return configuration.get('ai.enabled', undefined, true);
 	}
 
