@@ -12,6 +12,7 @@ import type { GitWorktree } from '@gitlens/git/models/worktree.js';
 import { once } from '@gitlens/utils/function.js';
 import { first } from '@gitlens/utils/iterable.js';
 import { compare } from '@gitlens/utils/version.js';
+import { commitGraphEnabled } from '../constants.customization.js';
 import type { GroupableTreeViewTypes, TreeViewTypes } from '../constants.views.js';
 import { localOnlyGroupedViews } from '../constants.views.js';
 import type { Container } from '../container.js';
@@ -480,7 +481,8 @@ export class Views implements Disposable {
 	private registerWebviewViews(webviews: WebviewsController) {
 		return [
 			(this._commitDetailsView = registerCommitDetailsWebviewView(webviews)),
-			(this._graphView = registerGraphWebviewView(webviews)),
+			// Customization build: the Commit Graph view is removed, so it is never registered
+			...(commitGraphEnabled ? [(this._graphView = registerGraphWebviewView(webviews))] : []),
 			(this._patchDetailsView = registerPatchDetailsWebviewView(webviews)),
 			(this._timelineView = registerTimelineWebviewView(webviews)),
 			(this._welcomeView = registerWelcomeWebviewView(webviews)),

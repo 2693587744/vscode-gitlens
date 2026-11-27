@@ -2198,8 +2198,6 @@
 	"view.gitlens.views.drafts.name": "Parches en la nube",
 	"view.gitlens.views.fileHistory.contextualTitle": "GitLens",
 	"view.gitlens.views.fileHistory.name": "Historial de archivos",
-	"view.gitlens.views.graph.contextualTitle": "GitLens",
-	"view.gitlens.views.graph.name": "Grafo",
 	"view.gitlens.views.launchpad.contextualTitle": "GitLens",
 	"view.gitlens.views.launchpad.name": "Launchpad",
 	"view.gitlens.views.lineHistory.contextualTitle": "GitLens",

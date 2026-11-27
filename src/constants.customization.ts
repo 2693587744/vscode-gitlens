@@ -23,9 +23,19 @@ export const accountsEnabled: boolean = false;
 export const aiEnabled: boolean = false;
 
 /**
+ * The Commit Graph is removed: no webview panel, no sidebar view, no status bar item, and no
+ * terminal-follow controller is ever created, so the graph cannot be opened or restored by anything.
+ * Its commands stay registered as no-ops (see `registerGraphCommandStubs`) so the remaining call
+ * sites elsewhere — deep links, the welcome page, the commits view — fail silently instead of
+ * surfacing a "command not found" error.
+ */
+// oxlint-disable-next-line no-inferrable-types -- must stay `boolean`, see the file header
+export const commitGraphEnabled: boolean = false;
+
+/**
  * Whether a paused operation (merge/cherry-pick/revert conflicts, or a paused rebase) may auto-open
  * the Commit Graph. While `false`, conflicts resolve in the editor and only a paused rebase still
- * auto-opens its rebase editor.
+ * auto-opens its rebase editor. Irrelevant while `commitGraphEnabled` is false.
  */
 // oxlint-disable-next-line no-inferrable-types -- must stay `boolean`, see the file header
 export const autoOpenPausedOperationInGraph: boolean = false;

@@ -2209,8 +2209,6 @@
 	"view.gitlens.views.drafts.name": "Cloud Patches",
 	"view.gitlens.views.fileHistory.contextualTitle": "GitLens",
 	"view.gitlens.views.fileHistory.name": "File History",
-	"view.gitlens.views.graph.contextualTitle": "GitLens",
-	"view.gitlens.views.graph.name": "Graph",
 	"view.gitlens.views.launchpad.contextualTitle": "GitLens",
 	"view.gitlens.views.launchpad.name": "Launchpad",
 	"view.gitlens.views.lineHistory.contextualTitle": "GitLens",

@@ -147,6 +147,40 @@ export function registerGraphWebviewView(
 	);
 }
 
+/**
+ * Registers inert handlers for the Commit Graph entry points, for builds where the graph is removed
+ * (`commitGraphEnabled === false`).
+ *
+ * The registrations are kept — rather than dropped along with the panel and the view — because
+ * unrelated features still execute these commands: deep links, the welcome page, the commits view,
+ * terminal commit links, and the release-notes message. A missing command would surface to the user
+ * as a "command not found" error; doing nothing is the correct outcome when there is no graph.
+ */
+export function registerGraphCommandStubs(): Disposable {
+	const noop = (): void => {};
+
+	return Disposable.from(
+		registerCommand('gitlens.showGitHealth', noop),
+		registerCommand('gitlens.showGraph', noop),
+		registerCommand('gitlens.showGraphPage', noop),
+		registerCommand('gitlens.showGraphView', noop),
+		registerCommand('gitlens.showInCommitGraph', noop),
+		registerCommand('gitlens.showInCommitGraphView', noop),
+		registerCommand('gitlens.graph.refresh', noop),
+		registerCommand('gitlens.graph.sendFeedback', noop),
+		registerCommand('gitlens.graph.split', noop),
+		registerCommand('gitlens.graph.switchToEditorLayout', noop),
+		registerCommand('gitlens.graph.switchToPanelLayout', noop),
+		registerCommand('gitlens.openFileHistoryInGraph', noop),
+		registerCommand('gitlens.openFileHistoryInGraph:editor', noop),
+		registerCommand('gitlens.openFileHistoryInGraph:explorer', noop),
+		registerCommand('gitlens.openFileHistoryInGraph:scm', noop),
+		registerCommand('gitlens.openFolderHistoryInGraph', noop),
+		registerCommand('gitlens.openFolderHistoryInGraph:explorer', noop),
+		registerCommand('gitlens.openFolderHistoryInGraph:scm', noop),
+	);
+}
+
 export function registerGraphWebviewCommands<T>(
 	container: Container,
 	panels: WebviewPanelsProxy<'gitlens.graph', GraphWebviewShowingArgs, T>,

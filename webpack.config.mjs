@@ -495,7 +495,8 @@ function getWebviewsConfigs(mode, env) {
 	let webviews = {
 		allowedSigners: { entry: './allowedSigners/allowedSigners.ts' },
 		commitDetails: { entry: './commitDetails/commitDetails.ts' },
-		graph: { entry: './plus/graph/graph.ts', plus: true },
+		// Customization build: the Commit Graph webview is removed, so its bundle is never built
+		// graph: { entry: './plus/graph/graph.ts', plus: true },
 		rebase: { entry: './rebase/rebase.ts' },
 		settings: { entry: './settings/settings.ts' },
 		timeline: { entry: './plus/timeline/timeline.ts', plus: true },

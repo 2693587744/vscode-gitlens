@@ -1,5 +1,6 @@
 /* oxlint-disable no-template-curly-in-string -- descriptor data contains literal GitLens format tokens */
 import * as l10n from '@vscode/l10n';
+import { commitGraphEnabled } from '../../../../constants.customization.js';
 import type { CheckGroupOptionDescriptor, SettingsCategory } from '../model.js';
 
 /** Shared by `graph.scrollMarkers.additionalTypes` and `graph.minimap.additionalTypes` — both mark the
@@ -16,7 +17,7 @@ const sharedMarkerTypeOptions: CheckGroupOptionDescriptor[] = [
 	{ value: 'tags', label: l10n.t('Tags'), hint: l10n.t('Marks the location of tags') },
 ];
 
-export const viewsCategories: SettingsCategory[] = [
+const allViewsCategories: SettingsCategory[] = [
 	{
 		id: 'commit-graph',
 		settingsSearch: 'gitlens.graph',
@@ -385,3 +386,8 @@ export const viewsCategories: SettingsCategory[] = [
 		],
 	},
 ];
+
+/** Customization build: with the Commit Graph removed, its settings category is never offered. */
+export const viewsCategories: SettingsCategory[] = allViewsCategories.filter(
+	c => commitGraphEnabled || c.id !== 'commit-graph',
+);

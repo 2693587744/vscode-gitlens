@@ -2767,1148 +2767,302 @@
 		},
 		"gitlens.graph.addAuthor": {
 			"label": "Add as Co-author",
-			"icon": "$(person-add)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:contributor\\b(?!.*?\\b\\+current\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(person-add)"
 		},
 		"gitlens.graph.applySavedLayout": {
-			"label": "Apply Saved Layout",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && gitlens:graph:hasSavedDefaultLayout",
-						"group": "6_reset",
-						"order": 2
-					}
-				]
-			}
+			"label": "Apply Saved Layout"
 		},
 		"gitlens.graph.cherryPick": {
 			"label": "Cherry Pick Commit...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?!.*?\\b\\+(current|rebase)\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.cherryPick.multi": {
 			"label": "Cherry Pick Commits...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b(?!.*?\\b\\+(current|rebase)\\b)/ && listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 4
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.columnAuthorOff": {
 			"label": "Hide Author Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:author:visible\\b/",
-						"group": "2_columns",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnAuthorOn": {
-			"label": "Show Author Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:author:hidden\\b/",
-						"group": "2_columns",
-						"order": 1
-					}
-				]
-			}
+			"label": "Show Author Column"
 		},
 		"gitlens.graph.columnChangesOff": {
 			"label": "Hide Changes Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:changes:visible\\b/",
-						"group": "2_columns",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnChangesOn": {
-			"label": "Show Changes Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:changes:hidden\\b/",
-						"group": "2_columns",
-						"order": 3
-					}
-				]
-			}
+			"label": "Show Changes Column"
 		},
 		"gitlens.graph.columnDateTimeOff": {
 			"label": "Hide Date Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:datetime:visible\\b/",
-						"group": "2_columns",
-						"order": 5
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnDateTimeOn": {
-			"label": "Show Date Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:datetime:hidden\\b/",
-						"group": "2_columns",
-						"order": 5
-					}
-				]
-			}
+			"label": "Show Date Column"
 		},
 		"gitlens.graph.columnGraphCompact": {
-			"label": "Use Compact Graph Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:graph:visible(?![^,]*\\+compact\\b)/",
-						"group": "4_density",
-						"order": 1
-					}
-				]
-			}
+			"label": "Use Compact Graph Column"
 		},
 		"gitlens.graph.columnGraphDefault": {
-			"label": "Use Expanded Graph Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:graph:visible[^,]*\\+compact\\b/",
-						"group": "4_density",
-						"order": 1
-					}
-				]
-			}
+			"label": "Use Expanded Graph Column"
 		},
 		"gitlens.graph.columnGraphGroup": {
-			"label": "Group Graph Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bgrouping:graph:ungrouped\\b/",
-						"group": "3_grouping",
-						"order": 1
-					}
-				]
-			}
+			"label": "Group Graph Column"
 		},
 		"gitlens.graph.columnGraphOff": {
 			"label": "Hide Graph Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:graph:visible\\b/",
-						"group": "2_columns",
-						"order": 6
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnGraphOn": {
-			"label": "Show Graph Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:graph:hidden\\b/",
-						"group": "2_columns",
-						"order": 6
-					}
-				]
-			}
+			"label": "Show Graph Column"
 		},
 		"gitlens.graph.columnGraphUngroup": {
-			"label": "Ungroup Graph Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bgrouping:graph:grouped\\b/",
-						"group": "3_grouping",
-						"order": 1
-					}
-				]
-			}
+			"label": "Ungroup Graph Column"
 		},
 		"gitlens.graph.columnMessageOff": {
 			"label": "Hide Commit Message Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:message:visible\\b/",
-						"group": "2_columns",
-						"order": 4
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnMessageOn": {
-			"label": "Show Commit Message Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:message:hidden\\b/",
-						"group": "2_columns",
-						"order": 4
-					}
-				]
-			}
+			"label": "Show Commit Message Column"
 		},
 		"gitlens.graph.columnRefGroup": {
-			"label": "Group Branches / Tags Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bgrouping:ref:ungrouped\\b/",
-						"group": "3_grouping",
-						"order": 2
-					}
-				]
-			}
+			"label": "Group Branches / Tags Column"
 		},
 		"gitlens.graph.columnRefOff": {
 			"label": "Hide Branches / Tags Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:ref:visible\\b/",
-						"group": "2_columns",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnRefOn": {
-			"label": "Show Branches / Tags Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:ref:hidden\\b/",
-						"group": "2_columns",
-						"order": 2
-					}
-				]
-			}
+			"label": "Show Branches / Tags Column"
 		},
 		"gitlens.graph.columnRefUngroup": {
-			"label": "Ungroup Branches / Tags Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bgrouping:ref:grouped\\b/",
-						"group": "3_grouping",
-						"order": 2
-					}
-				]
-			}
+			"label": "Ungroup Branches / Tags Column"
 		},
 		"gitlens.graph.columnShaOff": {
 			"label": "Hide SHA Column",
-			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:sha:visible\\b/",
-						"group": "2_columns",
-						"order": 7
-					}
-				]
-			}
+			"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 		},
 		"gitlens.graph.columnShaOn": {
-			"label": "Show SHA Column",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /\\bcolumn:sha:hidden\\b/",
-						"group": "2_columns",
-						"order": 7
-					}
-				]
-			}
+			"label": "Show SHA Column"
 		},
 		"gitlens.graph.commitViaSCM": {
 			"label": "Commit via Source Control..."
 		},
 		"gitlens.graph.compareAncestryWithWorking": {
-			"label": "Compare Working Tree to Common Base",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/ && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 5
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?!.*?\\b\\+active\\b)/ && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 5
-					}
-				]
-			}
+			"label": "Compare Working Tree to Common Base"
 		},
 		"gitlens.graph.compareBranchWithHead": {
 			"label": "Compare with HEAD",
-			"icon": "$(compare-changes)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/ && !listMultiSelection",
-						"group": "4_gitlens_compare",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?!.*?\\b\\+active\\b)/ && !listMultiSelection",
-						"group": "4_gitlens_compare",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(compare-changes)"
 		},
 		"gitlens.graph.compareSelectedCommits.multi": {
 			"label": "Compare Selected Commits",
-			"icon": "$(compare-changes)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b/ && listDoubleSelection",
-						"group": "4_gitlens_compare",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(compare-changes)"
 		},
 		"gitlens.graph.compareWithHead": {
 			"label": "Compare to/from HEAD",
-			"icon": "$(compare-changes)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(commit|stash|tag)\\b/ && !listMultiSelection",
-						"group": "4_gitlens_compare",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(compare-changes)"
 		},
 		"gitlens.graph.compareWithMergeBase": {
-			"label": "Compare with Common Base",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/",
-						"group": "4_gitlens_compare",
-						"order": 3
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?!.*?\\b\\+active\\b)/",
-						"group": "4_gitlens_compare",
-						"order": 3
-					}
-				]
-			}
+			"label": "Compare with Common Base"
 		},
 		"gitlens.graph.compareWithUpstream": {
-			"label": "Compare with Upstream",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+tracking\\b)/ && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 1
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+tracking\\b)/ && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 1
-					}
-				]
-			}
+			"label": "Compare with Upstream"
 		},
 		"gitlens.graph.compareWithWorking": {
 			"label": "Compare Working Tree to Here",
-			"icon": "$(gitlens-compare-ref-working)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(branch|commit|stash|tag)\\b/ && !listMultiSelection && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 4
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !listMultiSelection && !gitlens:hasVirtualFolders",
-						"group": "4_gitlens_compare",
-						"order": 4
-					}
-				]
-			}
+			"icon": "$(gitlens-compare-ref-working)"
 		},
 		"gitlens.graph.copy": {
 			"label": "Copy",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(branch|commit|contributor|launchpad:item|pullrequest|stash|tag|worktree)\\b/",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 1
-					},
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyBranchName": {
 			"label": "Copy Branch Name",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyDeepLinkToBranch": {
 			"label": "Copy Link to Branch",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+(remote|tracking)\\b)/ && !listMultiSelection",
-						"group": "1_gitlens",
-						"order": 50
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyDeepLinkToCommit": {
 			"label": "Copy Link to Commit",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection",
-						"group": "1_gitlens",
-						"order": 25
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyDeepLinkToRepo": {
 			"label": "Copy Link to Repository",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+(remote|tracking)\\b)/ && !listMultiSelection",
-						"group": "1_gitlens",
-						"order": 99
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyDeepLinkToTag": {
 			"label": "Copy Link to Tag",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/ && !listMultiSelection",
-						"group": "1_gitlens",
-						"order": 50
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyMessage": {
 			"label": "Copy Message",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(branch|commit|stash|tag)\\b/ && !listMultiSelection",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyRemoteBranchUrl": {
 			"label": "Copy Remote Branch URL",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+(remote|tracking)\\b)/ && !listMultiSelection && gitlens:repos:withRemotes",
-						"group": "2_gitlens",
-						"order": 50
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyRemoteCommitUrl": {
 			"label": "Copy Remote Commit URL",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && gitlens:repos:withRemotes",
-						"group": "2_gitlens",
-						"order": 25
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyRemoteCommitUrl.multi": {
 			"label": "Copy Remote Commit URLs",
-			"icon": "$(copy)",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b/ && listMultiSelection && gitlens:repos:withRemotes",
-						"group": "2_gitlens",
-						"order": 25
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copySha": {
 			"label": "Copy SHA",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:(branch|commit|stash|tag)\\b/ && !listMultiSelection",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.copyWorktreePath": {
 			"label": "Copy Worktree Path",
-			"icon": "$(copy)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+worktree\\b)/ && !listMultiSelection",
-						"group": "7_gitlens_cutcopypaste",
-						"order": 4
-					}
-				]
-			}
+			"icon": "$(copy)"
 		},
 		"gitlens.graph.createPatch": {
-			"label": "Create Patch...",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "!listMultiSelection && false && !gitlens:untrusted && !gitlens:hasVirtualFolders && webviewItem =~ /gitlens:(commit|stash)\\b/",
-						"group": "1_gitlens_actions_1",
-						"order": 2
-					}
-				]
-			}
+			"label": "Create Patch..."
 		},
 		"gitlens.graph.createTag": {
 			"label": "Create Tag...",
 			"icon": "$(add)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_3",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 4
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_3",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.createWorktree": {
 			"label": "Create Worktree...",
 			"icon": "$(add)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_3",
-						"order": 3
-					},
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 5
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_3",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.deleteBranch": {
 			"label": "Delete Branch...",
 			"icon": "$(trash)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+(current|checkedout)\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_2",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.deleteTag": {
 			"label": "Delete Tag...",
 			"icon": "$(trash)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 4
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.deleteWorktree": {
 			"label": "Delete Worktree...",
 			"icon": "$(trash)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b(?=.*?\\b\\+worktree\\b)/ && !listMultiSelection && !gitlens:readonly",
-						"group": "1_gitlens_actions_2",
-						"order": 3
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?!.*?\\b\\+(active|default)\\b)/ && !listMultiSelection && !gitlens:readonly",
-						"group": "1_gitlens_actions_2",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.dropCommits.multi": {
 			"label": "Drop Commits...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 10
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.fixupCommit": {
 			"label": "Fixup Commit...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 8
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.focusTerminalWorktree": {
 			"label": "Focus in Commit Graph",
-			"icon": "$(target)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "gitlens:enabled && terminalEditorActive",
-						"group": "navigation",
-						"order": 1
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "gitlens:enabled && terminalEditorActive",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				],
-				"terminal/title/context": [
-					{
-						"when": "gitlens:enabled",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(target)"
 		},
 		"gitlens.graph.followTerminalOff": {
 			"label": "Stop Following Active Terminal",
-			"icon": "$(terminal)",
-			"commandPalette": "gitlens:enabled && config.gitlens.graph.followTerminal.enabled",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && config.gitlens.graph.followTerminal.enabled",
-						"group": "1_gitlens_2a_follow",
-						"order": 1
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && config.gitlens.graph.followTerminal.enabled",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph && config.gitlens.graph.followTerminal.enabled",
-						"group": "3_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(terminal)"
 		},
 		"gitlens.graph.followTerminalOn": {
 			"label": "Follow Active Terminal",
-			"icon": "$(terminal)",
-			"commandPalette": "gitlens:enabled && !config.gitlens.graph.followTerminal.enabled",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && !config.gitlens.graph.followTerminal.enabled",
-						"group": "1_gitlens_2a_follow",
-						"order": 1
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && !config.gitlens.graph.followTerminal.enabled",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph && !config.gitlens.graph.followTerminal.enabled",
-						"group": "3_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(terminal)"
 		},
 		"gitlens.graph.hideLocalBranch": {
-			"label": "Hide Local Branch",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+(current|remote)\\b)(?!.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 11
-					}
-				]
-			}
+			"label": "Hide Local Branch"
 		},
 		"gitlens.graph.hideRefGroup": {
-			"label": "Hide",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItemGroup =~ /gitlens:refGroup\\b(?!.*?\\b\\+current\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 12
-					}
-				]
-			}
+			"label": "Hide"
 		},
 		"gitlens.graph.hideRemote": {
-			"label": "Hide Remote",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+remote\\b)(?!.*?\\b\\+current\\b)(?!.*?\\b\\+hidden\\b)(?!.*?\\b\\+hiddenbyremote\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 10
-					},
-					{
-						"when": "webviewItem =~ /gitlens:remote\\b(?!.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"label": "Hide Remote"
 		},
 		"gitlens.graph.hideRemoteBranch": {
-			"label": "Hide Remote Branch",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+remote\\b)(?!.*?\\b\\+current\\b)(?!.*?\\b\\+hidden\\b)(?!.*?\\b\\+hiddenbyremote\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 11
-					}
-				]
-			}
+			"label": "Hide Remote Branch"
 		},
 		"gitlens.graph.hideTag": {
-			"label": "Hide Tag",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b(?!.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 10
-					}
-				]
-			}
+			"label": "Hide Tag"
 		},
 		"gitlens.graph.mergeBranchInto": {
 			"label": "Merge Branch into Current Branch...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.modifyCommits": {
 			"label": "Modify (Rebase) Commits from Here...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 11
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.modifyCommits.multi": {
 			"label": "Modify (Rebase) Selected Commits...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 12
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.openBranchOnRemote": {
 			"label": "Open Branch on Remote",
-			"icon": "$(globe)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+(tracking|remote)\\b)/ && gitlens:repos:withRemotes",
-						"group": "2_gitlens_quickopen",
-						"order": 1
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+tracking\\b)/ && gitlens:repos:withRemotes",
-						"group": "2_gitlens_quickopen",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(globe)"
 		},
 		"gitlens.graph.openChangedFileDiffs": {
 			"label": "Open All Changes",
-			"icon": "$(diff-multiple)",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"group": "1_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(diff-multiple)"
 		},
 		"gitlens.graph.openChangedFileDiffsIndividually": {
-			"label": "Open All Changes Individually",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"when": "config.gitlens.views.openChangesInMultiDiffEditor",
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"label": "Open All Changes Individually"
 		},
 		"gitlens.graph.openChangedFileDiffsWithMergeBase": {
 			"label": "Open All Changes with Common Base",
-			"icon": "$(diff-multiple)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/",
-						"group": "3_gitlens_explore",
-						"order": 11
-					}
-				]
-			}
+			"icon": "$(diff-multiple)"
 		},
 		"gitlens.graph.openChangedFileDiffsWithWorking": {
 			"label": "Open All Changes with Working Tree",
-			"icon": "$(diff-multiple)",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"when": "webviewItem =~ /^(?!gitlens:wip\\b)/",
-						"group": "1_gitlens",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(diff-multiple)"
 		},
 		"gitlens.graph.openChangedFileDiffsWithWorkingIndividually": {
-			"label": "Open All Changes with Working Tree Individually",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"when": "config.gitlens.views.openChangesInMultiDiffEditor",
-						"group": "1_gitlens",
-						"order": 4
-					}
-				]
-			}
+			"label": "Open All Changes with Working Tree Individually"
 		},
 		"gitlens.graph.openChangedFileRevisions": {
-			"label": "Open Files at Revision",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"group": "2_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"label": "Open Files at Revision"
 		},
 		"gitlens.graph.openChangedFiles": {
-			"label": "Open Files",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"group": "2_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"label": "Open Files"
 		},
 		"gitlens.graph.openCommitOnRemote": {
 			"label": "Open Commit on Remote",
-			"icon": "$(globe)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && gitlens:repos:withRemotes",
-						"group": "3_gitlens_explore",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(globe)"
 		},
 		"gitlens.graph.openCommitOnRemote.multi": {
 			"label": "Open Commits on Remote",
-			"icon": "$(globe)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b/ && listMultiSelection && gitlens:repos:withRemotes",
-						"group": "3_gitlens_explore",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(globe)"
 		},
 		"gitlens.graph.openInWorktree": {
 			"label": "Open in Worktree",
-			"icon": "$(window)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+(current|checkedout|worktree)\\b)/ && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_action",
-						"order": 3
-					},
-					{
-						"when": "webviewItem =~ /gitlens:pullrequest\\b(?=.*?\\b\\+head\\b)(?!.*?\\b\\+closed\\b)(?!.*?\\b\\+current\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_action",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(window)"
 		},
 		"gitlens.graph.openOnlyChangedFiles": {
-			"label": "Open Changed & Close Unchanged Files",
-			"menus": {
-				"gitlens/graph/commit/changes": [
-					{
-						"group": "2_gitlens",
-						"order": 3
-					}
-				]
-			}
+			"label": "Open Changed & Close Unchanged Files"
 		},
 		"gitlens.graph.pinBranchToEdge": {
-			"label": "Pin Branch to Edge",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+pinned\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 8
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?!.*?\\b\\+pinned\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 8
-					}
-				]
-			}
+			"label": "Pin Branch to Edge"
 		},
 		"gitlens.graph.pull": {
 			"label": "Pull",
 			"icon": "$(repo-pull)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+(behind|tracking)\\b)(?!.*?\\b\\+closed\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:upstreamStatus\\b/",
-						"group": "1_gitlens_actions",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+(behind|tracking)\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.push": {
 			"label": "Push",
 			"icon": "$(repo-push)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+ahead\\b)(?!.*?\\b\\+behind\\b)(?!.*?\\b\\+closed\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:upstreamStatus\\b/",
-						"group": "1_gitlens_actions",
-						"order": 1
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+ahead\\b)(?!.*?\\b\\+behind\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.pushTag": {
 			"label": "Push Tag...",
 			"icon": "$(repo-push)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.pushToCommit": {
 			"label": "Push to Here...",
 			"icon": "$(repo-push)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+unpublished\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:repos:withRemotes",
-						"group": "1_gitlens_actions",
-						"order": 6
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.pushWithForce": {
 			"label": "Push (force)",
@@ -3917,901 +3071,216 @@
 		},
 		"gitlens.graph.rebaseOntoBranch": {
 			"label": "Rebase Current Branch onto Branch...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+current\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.rebaseOntoCommit": {
 			"label": "Rebase Current Branch onto Here...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?!.*?\\b\\+rewriteable\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 16
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.rebaseOntoUpstream": {
 			"label": "Rebase Current Branch onto Upstream...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+current\\b)(?=.*?\\b\\+tracking\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 3
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+tracking\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.refresh": {
 			"label": "Refresh",
-			"icon": "$(refresh)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId === gitlens.graph",
-						"group": "navigation",
-						"order": -99
-					}
-				]
-			}
+			"icon": "$(refresh)"
 		},
 		"gitlens.graph.renameBranch": {
 			"label": "Rename Branch...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_2",
-						"order": 2
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_2",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.resetLayout": {
-			"label": "Reset Layout",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/",
-						"group": "6_reset",
-						"order": 3
-					}
-				]
-			}
+			"label": "Reset Layout"
 		},
 		"gitlens.graph.resetToCommit": {
 			"label": "Reset Current Branch to Here...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 15
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.resetToTag": {
 			"label": "Reset Current Branch to Tag...",
 			"icon": "$(gitlens-reset)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.resetToTip": {
 			"label": "Reset Current Branch to Tip...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 4
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?!.*?\\b\\+rebasing\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 4
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.resumeAgentSession": {
 			"label": "Resume Agent Session...",
-			"icon": "$(robot)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:agents:enabled",
-						"group": "0_gitlens_worktree_2",
-						"order": 3
-					}
-				]
-			}
+			"icon": "$(robot)"
 		},
 		"gitlens.graph.revealWorktreeInExplorer": {
-			"label": "Reveal in File Explorer",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection && !gitlens:hasVirtualFolders",
-						"group": "8_gitlens_actions",
-						"order": 6
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b/ && !listMultiSelection",
-						"group": "0_gitlens_worktree_2",
-						"order": 1
-					}
-				]
-			}
+			"label": "Reveal in File Explorer"
 		},
 		"gitlens.graph.revert": {
 			"label": "Revert Commit...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+current\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 5
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.rewordCommit": {
 			"label": "Reword Commit...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 7
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.saveAsDefaultLayout": {
-			"label": "Save as Default Layout",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/",
-						"group": "6_reset",
-						"order": 1
-					}
-				]
-			}
+			"label": "Save as Default Layout"
 		},
 		"gitlens.graph.scrollMarkerLocalBranchOff": {
-			"label": "Hide Local Branch Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:localBranches:enabled\\b/",
-						"group": "4_settings",
-						"order": 1
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:localBranches:enabled\\b/",
-						"group": "1_markers",
-						"order": 1
-					}
-				]
-			}
+			"label": "Hide Local Branch Markers"
 		},
 		"gitlens.graph.scrollMarkerLocalBranchOn": {
-			"label": "Show Local Branch Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:localBranches:disabled\\b/",
-						"group": "4_settings",
-						"order": 1
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:localBranches:disabled\\b/",
-						"group": "1_markers",
-						"order": 1
-					}
-				]
-			}
+			"label": "Show Local Branch Markers"
 		},
 		"gitlens.graph.scrollMarkerPullRequestOff": {
-			"label": "Hide Pull Request Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:pullRequests:enabled\\b/",
-						"group": "4_settings",
-						"order": 3
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:pullRequests:enabled\\b/",
-						"group": "1_markers",
-						"order": 3
-					}
-				]
-			}
+			"label": "Hide Pull Request Markers"
 		},
 		"gitlens.graph.scrollMarkerPullRequestOn": {
-			"label": "Show Pull Request Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:pullRequests:disabled\\b/",
-						"group": "4_settings",
-						"order": 3
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:pullRequests:disabled\\b/",
-						"group": "1_markers",
-						"order": 3
-					}
-				]
-			}
+			"label": "Show Pull Request Markers"
 		},
 		"gitlens.graph.scrollMarkerRemoteBranchOff": {
-			"label": "Hide Remote Branch Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:remoteBranches:enabled\\b/",
-						"group": "4_settings",
-						"order": 2
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:remoteBranches:enabled\\b/",
-						"group": "1_markers",
-						"order": 2
-					}
-				]
-			}
+			"label": "Hide Remote Branch Markers"
 		},
 		"gitlens.graph.scrollMarkerRemoteBranchOn": {
-			"label": "Show Remote Branch Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:remoteBranches:disabled\\b/",
-						"group": "4_settings",
-						"order": 2
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:remoteBranches:disabled\\b/",
-						"group": "1_markers",
-						"order": 2
-					}
-				]
-			}
+			"label": "Show Remote Branch Markers"
 		},
 		"gitlens.graph.scrollMarkerStashOff": {
-			"label": "Hide Stash Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:stashes:enabled\\b/",
-						"group": "4_settings",
-						"order": 4
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:stashes:enabled\\b/",
-						"group": "1_markers",
-						"order": 4
-					}
-				]
-			}
+			"label": "Hide Stash Markers"
 		},
 		"gitlens.graph.scrollMarkerStashOn": {
-			"label": "Show Stash Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:stashes:disabled\\b/",
-						"group": "4_settings",
-						"order": 4
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:stashes:disabled\\b/",
-						"group": "1_markers",
-						"order": 4
-					}
-				]
-			}
+			"label": "Show Stash Markers"
 		},
 		"gitlens.graph.scrollMarkerTagOff": {
-			"label": "Hide Tag Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:tags:enabled\\b/",
-						"group": "4_settings",
-						"order": 5
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:tags:enabled\\b/",
-						"group": "1_markers",
-						"order": 5
-					}
-				]
-			}
+			"label": "Hide Tag Markers"
 		},
 		"gitlens.graph.scrollMarkerTagOn": {
-			"label": "Show Tag Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:tags:disabled\\b/",
-						"group": "4_settings",
-						"order": 5
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:tags:disabled\\b/",
-						"group": "1_markers",
-						"order": 5
-					}
-				]
-			}
+			"label": "Show Tag Markers"
 		},
 		"gitlens.graph.scrollMarkerWipOff": {
-			"label": "Hide Working Tree Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:wip:enabled\\b/",
-						"group": "4_settings",
-						"order": 6
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:wip:enabled\\b/",
-						"group": "1_markers",
-						"order": 6
-					}
-				]
-			}
+			"label": "Hide Working Tree Markers"
 		},
 		"gitlens.graph.scrollMarkerWipOn": {
-			"label": "Show Working Tree Markers",
-			"menus": {
-				"gitlens/graph/markers": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:settings\\b/ && webviewItemValue =~ /\\bscrollMarker:wip:disabled\\b/",
-						"group": "4_settings",
-						"order": 6
-					}
-				],
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:scrollMarkers\\b/ && webviewItemValue =~ /\\bscrollMarker:wip:disabled\\b/",
-						"group": "1_markers",
-						"order": 6
-					}
-				]
-			}
+			"label": "Show Working Tree Markers"
 		},
 		"gitlens.graph.sendFeedback": {
 			"label": "Send Feedback...",
-			"icon": "$(feedback)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId === gitlens.graph",
-						"group": "navigation",
-						"order": -101
-					}
-				]
-			}
+			"icon": "$(feedback)"
 		},
 		"gitlens.graph.setLaneDensityToCompact": {
-			"label": "Use Compact Density Graph Column Lanes",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /lanes:density:expanded\\b/",
-						"group": "4_density",
-						"order": 2
-					}
-				]
-			}
+			"label": "Use Compact Density Graph Column Lanes"
 		},
 		"gitlens.graph.setLaneDensityToExpanded": {
-			"label": "Use Expanded Density Graph Column Lanes",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/ && webviewItemValue =~ /lanes:density:compact\\b/",
-						"group": "4_density",
-						"order": 2
-					}
-				]
-			}
+			"label": "Use Expanded Density Graph Column Lanes"
 		},
 		"gitlens.graph.setStyleAuto": {
 			"label": "View Graph as Auto",
 			"icon": "$(gitlens-list-auto)",
-			"enablement": "config.gitlens.graph.style != auto",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/",
-						"group": "1_view",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.graph.style != auto"
 		},
 		"gitlens.graph.setStyleList": {
 			"label": "View Graph as List",
 			"icon": "$(list-flat)",
-			"enablement": "config.gitlens.graph.style != list",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/",
-						"group": "1_view",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "config.gitlens.graph.style != list"
 		},
 		"gitlens.graph.setStyleTable": {
 			"label": "View Graph as Table",
 			"icon": "$(table)",
-			"enablement": "config.gitlens.graph.style != table",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:graph:(columns|settings)\\b/",
-						"group": "1_view",
-						"order": 3
-					}
-				]
-			}
+			"enablement": "config.gitlens.graph.style != table"
 		},
 		"gitlens.graph.shareAsCloudPatch": {
-			"label": "Share as Cloud Patch...",
-			"menus": {
-				"gitlens/share": [
-					{
-						"when": "webviewItem =~ /gitlens:(commit|stash)\\b/ && !listMultiSelection && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:gk:organization:drafts:enabled && config.gitlens.cloudPatches.enabled",
-						"group": "1_a_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"label": "Share as Cloud Patch..."
 		},
 		"gitlens.graph.showLocalBranch": {
-			"label": "Show Local Branch",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?!.*?\\b\\+(current|remote)\\b)(?=.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 11
-					}
-				]
-			}
+			"label": "Show Local Branch"
 		},
 		"gitlens.graph.showRemote": {
-			"label": "Show Remote",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+remote\\b)(?=.*?\\b\\+hiddenbyremote\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 10
-					},
-					{
-						"when": "webviewItem =~ /gitlens:remote\\b(?=.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"label": "Show Remote"
 		},
 		"gitlens.graph.showRemoteBranch": {
-			"label": "Show Remote Branch",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+remote\\b)(?!.*?\\b\\+current\\b)(?=.*?\\b\\+hidden(byremote)?\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 11
-					}
-				]
-			}
+			"label": "Show Remote Branch"
 		},
 		"gitlens.graph.showTag": {
-			"label": "Show Tag",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b(?=.*?\\b\\+hidden\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 10
-					}
-				]
-			}
+			"label": "Show Tag"
 		},
 		"gitlens.graph.showTerminalWorktree": {
 			"label": "Open in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "gitlens:enabled && terminalEditorActive",
-						"group": "1_gitlens_1_worktree",
-						"order": 2
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "gitlens:enabled && terminalEditorActive",
-						"group": "2_gitlens",
-						"order": 2
-					}
-				],
-				"terminal/title/context": [
-					{
-						"when": "gitlens:enabled",
-						"group": "2_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.graph.simulate.signInGateVariant": {
-			"label": "Simulate Commit Graph Sign-in Gate (Debugging)",
-			"commandPalette": "gitlens:enabled && gitlens:debugging"
+			"label": "Simulate Commit Graph Sign-in Gate (Debugging)"
 		},
 		"gitlens.graph.soloBranch": {
-			"label": "Solo Branch",
-			"commandPalette": "gitlens:enabled",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					},
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					}
-				]
-			}
+			"label": "Solo Branch"
 		},
 		"gitlens.graph.soloBranch:views": {
-			"label": "Solo Branch in Commit Graph",
-			"commandPalette": "gitlens:enabled",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:branch\\b/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					},
-					{
-						"when": "viewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					}
-				]
-			}
+			"label": "Solo Branch in Commit Graph"
 		},
 		"gitlens.graph.soloTag": {
-			"label": "Solo Tag",
-			"commandPalette": "gitlens:enabled",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					}
-				]
-			}
+			"label": "Solo Tag"
 		},
 		"gitlens.graph.soloTag:views": {
-			"label": "Solo Tag in Commit Graph",
-			"commandPalette": "gitlens:enabled",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:tag\\b/",
-						"group": "8_gitlens_actions",
-						"order": 9
-					}
-				]
-			}
+			"label": "Solo Tag in Commit Graph"
 		},
 		"gitlens.graph.split": {
 			"label": "Split Commit Graph",
-			"icon": "$(split-horizontal)",
-			"commandPalette": "gitlens:enabled && config.gitlens.graph.allowMultiple",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && config.gitlens.graph.allowMultiple",
-						"group": "navigation",
-						"order": -97
-					}
-				],
-				"editor/title/context": [
-					{
-						"when": "activeWebviewPanelId == gitlens.graph && resourceScheme == webview-panel && config.gitlens.graph.allowMultiple",
-						"group": "6_split_in_group_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(split-horizontal)"
 		},
 		"gitlens.graph.squashCommits.multi": {
 			"label": "Squash Commits...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItems =~ /gitlens:commit\\b(?=.*?\\b\\+rewriteable\\b)(?!.*?\\b\\+rebase\\b)/ && listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders && listContiguousSelection",
-						"group": "1_gitlens_actions",
-						"order": 9
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.squashFixups": {
 			"label": "Squash Fixups...",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+current\\b)/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions_1",
-						"order": 5
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.stageConflictCurrentChanges:graph": {
 			"label": "Stage Current Changes",
-			"icon": "$(reply)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:file\\b(?=.*?\\+conflict\\b)(?=.*?\\+canStageCurrent\\b)/ && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_conflict",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(reply)"
 		},
 		"gitlens.graph.stageConflictIncomingChanges:graph": {
 			"label": "Stage Incoming Changes",
-			"icon": "$(forward)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:file\\b(?=.*?\\+conflict\\b)(?=.*?\\+canStageIncoming\\b)/ && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_conflict",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(forward)"
 		},
 		"gitlens.graph.startAgentSession": {
 			"label": "Start Agent Session...",
-			"icon": "$(robot)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:agents:enabled",
-						"group": "0_gitlens_worktree_2",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(robot)"
 		},
 		"gitlens.graph.startAgentSessionWith": {
 			"label": "Start Agent Session With...",
-			"icon": "$(robot)",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /^gitlens:wip\\b/ && !listMultiSelection && !gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:agents:enabled",
-						"group": "0_gitlens_worktree_2",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(robot)"
 		},
 		"gitlens.graph.switchToCommit": {
 			"label": "Checkout Commit...",
 			"icon": "$(gitlens-switch)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 17
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.switchToEditorLayout": {
 			"label": "Prefer Commit Graph in Editor",
-			"enablement": "config.gitlens.graph.layout != editor",
-			"commandPalette": "gitlens:enabled && config.gitlens.graph.layout != editor",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId === gitlens.graph",
-						"group": "1_gitlens_2_layout",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.graph.layout != editor"
 		},
 		"gitlens.graph.switchToPanelLayout": {
 			"label": "Prefer Commit Graph as a View",
-			"enablement": "config.gitlens.graph.layout != panel",
-			"commandPalette": "gitlens:enabled && config.gitlens.graph.layout != panel",
-			"menus": {
-				"editor/title": [
-					{
-						"when": "activeWebviewPanelId === gitlens.graph",
-						"group": "1_gitlens_2_layout",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph",
-						"group": "2_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.graph.layout != panel"
 		},
 		"gitlens.graph.switchToTag": {
 			"label": "Switch to Tag...",
 			"icon": "$(gitlens-switch)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:tag\\b/ && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.undoCommit": {
 			"label": "Undo Commit",
 			"icon": "$(discard)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+HEAD\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.undoCommitOnWorktree": {
 			"label": "Undo Commit on Worktree",
 			"icon": "$(discard)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:commit\\b(?=.*?\\b\\+worktreeHEAD\\b)/ && !listMultiSelection && !gitlens:readonly && !gitlens:untrusted && !gitlens:hasVirtualFolders",
-						"group": "1_gitlens_actions",
-						"order": 2
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.unlockWorktree": {
 			"label": "Unlock Worktree",
 			"icon": "$(unlock)",
-			"enablement": "!operationInProgress",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+locked\\b)/ && !listMultiSelection && !gitlens:readonly",
-						"group": "1_gitlens_actions_2",
-						"order": 4
-					}
-				]
-			}
+			"enablement": "!operationInProgress"
 		},
 		"gitlens.graph.unpinBranchFromEdge": {
-			"label": "Unpin Branch from Edge",
-			"menus": {
-				"webview/context": [
-					{
-						"when": "webviewItem =~ /gitlens:branch\\b(?=.*?\\b\\+pinned\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 8
-					},
-					{
-						"when": "webviewItem =~ /gitlens:worktree\\b(?=.*?\\b\\+branch\\b)(?=.*?\\b\\+pinned\\b)/",
-						"group": "8_gitlens_actions",
-						"order": 8
-					}
-				]
-			}
+			"label": "Unpin Branch from Edge"
 		},
 		"gitlens.helpCenter": {
 			"label": "Help Center",
@@ -5148,83 +3617,31 @@
 		},
 		"gitlens.openFileHistoryInGraph": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"commandPalette": "resource in gitlens:tabs:tracked"
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:commitDetails": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/commit/file/history": [
-					{
-						"when": "webviewItem =~ /gitlens:file\\b/ && webview == gitlens.views.commitDetails",
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:editor": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/editor/history": [
-					{
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:explorer": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/explorer/file/history": [
-					{
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:graphDetails": {
 			"label": "Open File History",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/commit/file/history": [
-					{
-						"when": "webviewItem =~ /gitlens:file\\b/ && (webview == gitlens.graph || webview == gitlens.views.graph)",
-						"group": "1_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:scm": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/scm/resourceState/history": [
-					{
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileHistoryInGraph:views": {
 			"label": "Open File History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/commit/file/history": [
-					{
-						"when": "viewItem =~ /gitlens:file\\b/",
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFileOnRemote": {
 			"label": "Open File on Remote",
@@ -5439,53 +3856,19 @@
 		},
 		"gitlens.openFolderHistoryInGraph:commitDetails": {
 			"label": "Open Folder History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/webview/folder/history": [
-					{
-						"when": "webview == gitlens.views.commitDetails",
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFolderHistoryInGraph:explorer": {
 			"label": "Open Folder History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/explorer/folder/history": [
-					{
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFolderHistoryInGraph:graphDetails": {
 			"label": "Open Folder History",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/webview/folder/history": [
-					{
-						"when": "webview == gitlens.graph || webview == gitlens.views.graph",
-						"group": "1_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openFolderHistoryInGraph:scm": {
 			"label": "Open Folder History in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/scm/resourceFolder/history": [
-					{
-						"group": "1_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.openInIntegratedTerminal:graph": {
 			"label": "Open in Integrated Terminal",
@@ -7040,122 +5423,23 @@
 		},
 		"gitlens.showGitHealth": {
 			"label": "Show Repository Health",
-			"icon": "$(heart)",
-			"commandPalette": true
+			"icon": "$(heart)"
 		},
 		"gitlens.showGraph": {
 			"label": "Show Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"commandPalette": true,
-			"menus": {
-				"gitlens/scm/title": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:readonly && !gitlens:untrusted",
-						"group": "8_gitlens",
-						"order": 1
-					}
-				],
-				"gitlens/views/grouped/commits": [
-					{
-						"when": "gitlens:views:scm:grouped:view == commits && !gitlens:plus:disabled",
-						"group": "8_gitlens_toggles",
-						"order": 0
-					}
-				],
-				"scm/sourceControl": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:plus:disabled && scmProviderRootUri not in gitlens:plus:disallowedRepos && config.gitlens.menus.scm.graph",
-						"group": "6_gitlens",
-						"order": 1
-					}
-				],
-				"scm/title": [
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:plus:disabled && scmProviderRootUri not in gitlens:plus:disallowedRepos && config.gitlens.menus.scmRepositoryInline.graph",
-						"group": "navigation",
-						"order": -1
-					},
-					{
-						"when": "scmProvider == git && gitlens:enabled && !gitlens:plus:disabled && scmProviderRootUri not in gitlens:plus:disallowedRepos && config.gitlens.menus.scmRepository.graph",
-						"group": "2_z_gitlens",
-						"order": 5
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:repo-folder\\b/ && !gitlens:plus:disabled",
-						"group": "inline",
-						"order": 100
-					},
-					{
-						"when": "viewItem =~ /gitlens:repo-folder\\b/ && !listMultiSelection && !gitlens:plus:disabled",
-						"group": "3_gitlens_explore",
-						"order": 2
-					},
-					{
-						"when": "viewItem == gitlens:views:commits && !gitlens:plus:disabled",
-						"group": "inline",
-						"order": 11
-					},
-					{
-						"when": "viewItem == gitlens:views:commits && !gitlens:plus:disabled",
-						"group": "8_gitlens_toggles",
-						"order": 0
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.commits && !gitlens:plus:disabled",
-						"group": "navigation",
-						"order": 11
-					},
-					{
-						"when": "view == gitlens.views.commits && !gitlens:plus:disabled",
-						"group": "8_gitlens_toggles",
-						"order": 0
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.showGraphPage": {
 			"label": "Show Commit Graph in Editor",
-			"icon": "$(gitlens-graph)",
-			"commandPalette": true
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.showGraphView": {
 			"label": "Show Commit Graph View",
-			"icon": "$(gitlens-graph)",
-			"commandPalette": true
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.showInCommitGraph": {
 			"label": "Open in Commit Graph",
-			"icon": "$(gitlens-graph)",
-			"menus": {
-				"gitlens/commit/file/commit": [
-					{
-						"when": "viewItem =~ /gitlens:file\\b(?=.*?\\b\\+committed\\b)\\b/",
-						"group": "navigation",
-						"order": 2
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:(branch|tag)\\b(?!.*?\\b\\+closed\\b)/ && !listMultiSelection",
-						"group": "1_gitlens_action",
-						"order": 100
-					},
-					{
-						"when": "viewItem =~ /gitlens:(commit|stash)\\b(?!.*?\\b\\+closed\\b)/ && !listMultiSelection",
-						"group": "3_gitlens_explore",
-						"order": 1
-					},
-					{
-						"when": "viewItem =~ /gitlens:pullrequest\\b(?=.*?\\b\\+refs\\b)/ && !listMultiSelection",
-						"group": "3_gitlens_explore",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(gitlens-graph)"
 		},
 		"gitlens.showInDetailsView": {
 			"label": "Inspect Details",
@@ -12490,25 +10774,7 @@
 		},
 		"gitlens.views.graph.openInNewWindow": {
 			"label": "Open in New Window",
-			"icon": "$(empty-window)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:graph",
-						"group": "inline",
-						"order": -100,
-						"alt": "gitlens.views.graph.openInTab"
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph",
-						"group": "navigation",
-						"order": -100,
-						"alt": "gitlens.views.graph.openInTab"
-					}
-				]
-			}
+			"icon": "$(empty-window)"
 		},
 		"gitlens.views.graph.openInTab": {
 			"label": "Open in Editor",
@@ -12516,36 +10782,11 @@
 		},
 		"gitlens.views.graph.refresh": {
 			"label": "Refresh",
-			"icon": "$(refresh)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:graph",
-						"group": "inline",
-						"order": -99
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph",
-						"group": "navigation",
-						"order": -99
-					}
-				]
-			}
+			"icon": "$(refresh)"
 		},
 		"gitlens.views.graph.sendFeedback": {
 			"label": "Send Feedback...",
-			"icon": "$(feedback)",
-			"menus": {
-				"view/title": [
-					{
-						"when": "view == gitlens.views.graph",
-						"group": "navigation",
-						"order": -101
-					}
-				]
-			}
+			"icon": "$(feedback)"
 		},
 		"gitlens.views.highlightChanges": {
 			"label": "Highlight All Changes Since Before this Commit",
@@ -21369,7 +19610,7 @@
 			"initialSize": 2,
 			"visibility": "hidden",
 			"container": "gitlens",
-			"order": 3,
+			"order": 2,
 			"welcomeContent": [
 				{
 					"contents": "Cloud Patches ᴘʀᴇᴠɪᴇᴡ — privately and securely share code with specific teammates and other developers, accessible from anywhere. Enhance collaboration without adding noise to your repositories."
@@ -21398,17 +19639,6 @@
 			"container": "gitlensInspect",
 			"order": 3
 		},
-		"gitlens.views.graph": {
-			"type": "webview",
-			"name": "Graph",
-			"when": "!gitlens:plus:disabled || gitlens:plus:disabled:view:overrides =~ /(?:^|\\|)gitlens\\.views\\.graph(?:\\||$)/",
-			"contextualTitle": "GitLens",
-			"icon": "$(gitlens-graph)",
-			"initialSize": 7,
-			"visibility": "visible",
-			"container": "gitlens",
-			"order": 0
-		},
 		"gitlens.views.launchpad": {
 			"name": "Launchpad",
 			"when": "!(config.gitlens.views.scm.grouped.views.launchpad || gitlens:views:scm:grouped:views:launchpad)",
@@ -21417,7 +19647,7 @@
 			"initialSize": 2,
 			"visibility": "hidden",
 			"container": "gitlens",
-			"order": 2,
+			"order": 1,
 			"welcomeContent": [
 				{
 					"contents": "[Launchpad](command:gitlens.views.launchpad.info \"Learn about Launchpad\") — organizes your pull requests into actionable groups to help you focus and keep your team unblocked.",
@@ -21694,7 +19924,7 @@
 			"initialSize": 3,
 			"visibility": "visible",
 			"container": "gitlens",
-			"order": 1
+			"order": 0
 		},
 		"gitlens.views.workspaces": {
 			"name": "Cloud Workspaces",
@@ -21704,7 +19934,7 @@
 			"initialSize": 2,
 			"visibility": "hidden",
 			"container": "gitlens",
-			"order": 4,
+			"order": 3,
 			"welcomeContent": [
 				{
 					"contents": "Workspaces ᴘʀᴇᴠɪᴇᴡ — group and manage multiple repositories together, accessible from anywhere, streamlining your workflow.\n\nCreate workspaces just for yourself or share (coming soon in GitLens) them with your team for faster onboarding and better collaboration."

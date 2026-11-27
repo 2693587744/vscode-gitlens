@@ -56,10 +56,11 @@ const anchorAliases: Record<string, string> = {
  * so a dropped category can never silently orphan its command.
  */
 export const droppedAnchorQueries: Record<string, string> = {
-	// Customization build: the Account, AI, and Agents categories are removed
+	// Customization build: the Account, AI, Agents, and Commit Graph categories are removed
 	account: 'gitlens.plusFeatures.enabled',
 	ai: 'gitlens.ai',
 	agents: 'gitlens.ai',
+	'commit-graph': 'gitlens.graph',
 	'file-annotations': 'gitlens.fileAnnotations',
 	'repositories-view': 'gitlens.views.repositories',
 	'branches-view': 'gitlens.views.branches',

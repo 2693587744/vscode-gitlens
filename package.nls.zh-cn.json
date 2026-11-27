@@ -2198,8 +2198,6 @@
 	"view.gitlens.views.drafts.name": "云补丁",
 	"view.gitlens.views.fileHistory.contextualTitle": "GitLens",
 	"view.gitlens.views.fileHistory.name": "文件历史",
-	"view.gitlens.views.graph.contextualTitle": "GitLens",
-	"view.gitlens.views.graph.name": "提交图",
 	"view.gitlens.views.launchpad.contextualTitle": "GitLens",
 	"view.gitlens.views.launchpad.name": "Launchpad",
 	"view.gitlens.views.lineHistory.contextualTitle": "GitLens",
