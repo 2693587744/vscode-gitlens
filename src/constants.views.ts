@@ -146,11 +146,23 @@ export const viewIdsByDefaultContainerId = new Map<ViewContainerIds | CoreViewCo
 		['branches', 'commits', 'remotes', 'repositories', 'stashes', 'tags', 'worktrees', 'contributors'],
 	],
 	['workbench.view.extension.gitlensPanel', []],
+	// Customization build: the `gitlensInspect` container is removed, so its views (File History and
+	// Line History stay usable; the rest are hidden) now live in the `gitlens` container.
 	[
-		'workbench.view.extension.gitlensInspect',
-		['commitDetails', 'fileHistory', 'lineHistory', 'timeline', 'searchAndCompare'],
+		'workbench.view.extension.gitlens',
+		[
+			'welcome',
+			'graph',
+			'launchpad',
+			'drafts',
+			'workspaces',
+			'commitDetails',
+			'fileHistory',
+			'lineHistory',
+			'timeline',
+			'searchAndCompare',
+		],
 	],
-	['workbench.view.extension.gitlens', ['welcome', 'graph', 'launchpad', 'drafts', 'workspaces']],
 ]);
 
 export type TreeViewRefNodeTypes = 'branch' | 'commit' | 'stash' | 'tag';

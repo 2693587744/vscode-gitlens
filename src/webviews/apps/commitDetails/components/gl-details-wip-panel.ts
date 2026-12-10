@@ -22,7 +22,7 @@ import type { File } from './gl-details-base.js';
 import { GlDetailsBase } from './gl-details-base.js';
 import { detailsWipPanelStyles } from './gl-details-wip-panel.css.js';
 import type { CreatePatchState, GenerateState } from './gl-inspect-patch.js';
-import '../../plus/graph/components/gl-details-wip-empty-pane.js';
+// Customization build: the Commit Graph UI (and its empty-pane element) is removed
 import '../../plus/shared/components/merge-rebase-status.js';
 import '../../shared/components/actions/action-nav.js';
 import '../../shared/components/avatar/avatar.js';

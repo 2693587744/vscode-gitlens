@@ -159,10 +159,11 @@ export class GitTerminalLinkProvider implements Disposable, TerminalLinkProvider
 		)?.path;
 		if (!repoPath) return [];
 
-		// Customization build: with the Commit Graph removed the `graph` target has nowhere to land, so
-		// remap it to Inspector — otherwise every commit/branch/range link silently does nothing
+		// Customization build: with the Commit Graph removed the `graph` target has nowhere to land, and
+		// the Commit Details ("Inspect") view is hidden — so fall back to the quick pick, which always
+		// has a surface, rather than to a link that would open nothing
 		const configuredShowIn = configuration.get('terminalLinks.showIn');
-		const showIn = configuredShowIn === 'graph' && !commitGraphEnabled ? 'inspect' : configuredShowIn;
+		const showIn = configuredShowIn === 'graph' && !commitGraphEnabled ? 'quickpick' : configuredShowIn;
 
 		const key = `${repoPath}|${showIn}|${context.line}`;
 		const cached = this._cache.get(key);

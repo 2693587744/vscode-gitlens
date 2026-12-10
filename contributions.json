@@ -3366,8 +3366,7 @@
 		},
 		"gitlens.launchpad.indicator.toggle": {
 			"label": "Toggle Launchpad Indicator",
-			"icon": "$(rocket)",
-			"commandPalette": "gitlens:enabled"
+			"icon": "$(rocket)"
 		},
 		"gitlens.openAssociatedPullRequestOnRemote": {
 			"label": "Open Associated Pull Request",
@@ -5477,13 +5476,11 @@
 		},
 		"gitlens.showLaunchpad": {
 			"label": "Open Launchpad",
-			"icon": "$(rocket)",
-			"commandPalette": "gitlens:enabled"
+			"icon": "$(rocket)"
 		},
 		"gitlens.showLaunchpadView": {
 			"label": "Show Launchpad View",
-			"icon": "$(rocket)",
-			"commandPalette": "gitlens:enabled"
+			"icon": "$(rocket)"
 		},
 		"gitlens.showLineCommitInView": {
 			"label": "Inspect Line Commit Details",
@@ -6237,8 +6234,7 @@
 			"commandPalette": "gitlens:enabled"
 		},
 		"gitlens.showWelcomePage": {
-			"label": "Show Welcome",
-			"commandPalette": "gitlens:welcome:inEditor"
+			"label": "Show Welcome"
 		},
 		"gitlens.showWelcomeView": {
 			"label": "Show Welcome View"
@@ -10862,308 +10858,51 @@
 		},
 		"gitlens.views.launchpad.attach": {
 			"label": "Group into GitLens View",
-			"icon": "$(close)",
-			"menus": {
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad",
-						"group": "navigation",
-						"order": 99
-					},
-					{
-						"when": "view == gitlens.views.launchpad",
-						"group": "9_gitlens",
-						"order": 0
-					}
-				]
-			}
+			"icon": "$(close)"
 		},
 		"gitlens.views.launchpad.copy": {
-			"label": "Copy",
-			"keybindings": [
-				{
-					"key": "ctrl+c",
-					"when": "focusedView == gitlens.views.launchpad || (focusedView == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad)",
-					"mac": "cmd+c"
-				}
-			]
+			"label": "Copy"
 		},
 		"gitlens.views.launchpad.error.connectIntegrations": {
 			"label": "Connect Integration",
-			"icon": "$(plug)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:launchpad:error\\+auth/ && view == gitlens.views.launchpad",
-						"group": "inline"
-					}
-				]
-			}
+			"icon": "$(plug)"
 		},
 		"gitlens.views.launchpad.error.openLogs": {
 			"label": "Open Logs",
-			"icon": "$(output)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem =~ /gitlens:launchpad:error/ && view == gitlens.views.launchpad",
-						"group": "inline"
-					}
-				]
-			}
+			"icon": "$(output)"
 		},
 		"gitlens.views.launchpad.info": {
 			"label": "Learn about Launchpad...",
-			"icon": "$(info)",
-			"menus": {
-				"gitlens/views/grouped/launchpad": [
-					{
-						"when": "gitlens:views:scm:grouped:view == launchpad && gitlens:walkthroughSupported",
-						"group": "2_gitlens_actions",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && gitlens:walkthroughSupported",
-						"group": "8_info",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && gitlens:walkthroughSupported",
-						"group": "8_info",
-						"order": 1
-					}
-				]
-			}
+			"icon": "$(info)"
 		},
 		"gitlens.views.launchpad.refresh": {
 			"label": "Refresh",
-			"icon": "$(refresh)",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad",
-						"group": "inline",
-						"order": 98
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad",
-						"group": "navigation",
-						"order": 98
-					}
-				]
-			}
+			"icon": "$(refresh)"
 		},
 		"gitlens.views.launchpad.setFilesLayoutToAuto": {
 			"label": "View Files as Auto",
 			"icon": "$(list-tree)",
-			"enablement": "config.gitlens.views.launchpad.files.layout != auto",
-			"menus": {
-				"gitlens/views/grouped/more": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && config.gitlens.views.launchpad.files.layout == tree",
-						"group": "inline",
-						"order": 50
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && config.gitlens.views.launchpad.files.layout == tree",
-						"group": "navigation",
-						"order": 50
-					},
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.views.launchpad.files.layout != auto"
 		},
 		"gitlens.views.launchpad.setFilesLayoutToList": {
 			"label": "View Files as List",
 			"icon": "$(gitlens-list-auto)",
-			"enablement": "config.gitlens.views.launchpad.files.layout != list",
-			"menus": {
-				"gitlens/views/grouped/more": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && config.gitlens.views.launchpad.files.layout == auto",
-						"group": "inline",
-						"order": 50
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && config.gitlens.views.launchpad.files.layout == auto",
-						"group": "navigation",
-						"order": 50
-					},
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.views.launchpad.files.layout != list"
 		},
 		"gitlens.views.launchpad.setFilesLayoutToTree": {
 			"label": "View Files as Tree",
 			"icon": "$(list-flat)",
-			"enablement": "config.gitlens.views.launchpad.files.layout != tree",
-			"menus": {
-				"gitlens/views/grouped/more": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && config.gitlens.views.launchpad.files.layout == list",
-						"group": "inline",
-						"order": 50
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && config.gitlens.views.launchpad.files.layout == list",
-						"group": "navigation",
-						"order": 50
-					},
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "3_gitlens_",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "config.gitlens.views.launchpad.files.layout != tree"
 		},
 		"gitlens.views.launchpad.setShowAvatarsOff": {
-			"label": "Hide Avatars",
-			"menus": {
-				"gitlens/views/grouped/more": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					},
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"label": "Hide Avatars"
 		},
 		"gitlens.views.launchpad.setShowAvatarsOn": {
-			"label": "Show Avatars",
-			"menus": {
-				"gitlens/views/grouped/more": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad && !config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad && !config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad && !config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.launchpad && !config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					},
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad && !config.gitlens.views.launchpad.avatars",
-						"group": "5_gitlens",
-						"order": 1
-					}
-				]
-			}
+			"label": "Show Avatars"
 		},
 		"gitlens.views.launchpad.viewOptionsTitle": {
 			"label": "Launchpad View Options",
-			"enablement": "false",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "1_gitlens_1",
-						"order": 1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad",
-						"group": "1_gitlens_1",
-						"order": 1
-					}
-				]
-			}
+			"enablement": "false"
 		},
 		"gitlens.views.lineHistory.changeBase": {
 			"label": "Change Base...",
@@ -14461,117 +14200,24 @@
 		"gitlens.views.scm.grouped.launchpad": {
 			"label": "Launchpad",
 			"icon": "$(gitlens-launchpad-view)",
-			"enablement": "!gitlens:views:scm:grouped:welcome",
-			"menus": {
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && config.gitlens.views.scm.grouped.views.launchpad && !config.gitlens.views.scm.grouped.hiddenViews.launchpad && (gitlens:views:scm:grouped:view != launchpad || gitlens:views:scm:grouped:welcome)",
-						"group": "inline",
-						"order": 10
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.scm.grouped && config.gitlens.views.scm.grouped.views.launchpad && !config.gitlens.views.scm.grouped.hiddenViews.launchpad && (gitlens:views:scm:grouped:view != launchpad || gitlens:views:scm:grouped:welcome)",
-						"group": "navigation",
-						"order": 10
-					}
-				]
-			},
-			"keybindings": [
-				{
-					"key": "9",
-					"when": "focusedView == gitlens.views.scm.grouped && config.gitlens.views.scm.grouped.views.launchpad"
-				}
-			]
+			"enablement": "!gitlens:views:scm:grouped:welcome"
 		},
 		"gitlens.views.scm.grouped.launchpad.attach": {
 			"label": "Group Launchpad View",
-			"enablement": "!gitlens:views:scm:grouped:welcome",
-			"menus": {
-				"gitlens/views/grouped/attachOrDetach": [
-					{
-						"when": "view == gitlens.views.scm.grouped && !config.gitlens.views.scm.grouped.views.launchpad",
-						"group": "2_gitlens",
-						"order": 10
-					}
-				]
-			}
+			"enablement": "!gitlens:views:scm:grouped:welcome"
 		},
 		"gitlens.views.scm.grouped.launchpad.detach": {
 			"label": "Detach Launchpad View",
-			"icon": "$(gitlens-launchpad-view)",
-			"menus": {
-				"gitlens/views/grouped/attachOrDetach": [
-					{
-						"when": "view == gitlens.views.scm.grouped && config.gitlens.views.scm.grouped.views.launchpad",
-						"group": "2_gitlens",
-						"order": 10
-					}
-				],
-				"gitlens/views/grouped/launchpad": [
-					{
-						"when": "gitlens:views:scm:grouped:view == launchpad",
-						"group": "9_gitlens",
-						"order": 3
-					}
-				],
-				"view/item/context": [
-					{
-						"when": "viewItem == gitlens:views:launchpad",
-						"group": "9_gitlens_z",
-						"order": -2
-					},
-					{
-						"when": "viewItem == gitlens:views:scm.grouped && gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.scm.grouped.views.launchpad",
-						"group": "1_gitlens",
-						"order": -1
-					}
-				],
-				"view/title": [
-					{
-						"when": "view == gitlens.views.scm.grouped && gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.scm.grouped.views.launchpad",
-						"group": "1_gitlens",
-						"order": -1
-					}
-				]
-			}
+			"icon": "$(gitlens-launchpad-view)"
 		},
 		"gitlens.views.scm.grouped.launchpad.setAsDefault": {
-			"label": "Set as Default View",
-			"menus": {
-				"gitlens/views/grouped/launchpad": [
-					{
-						"when": "gitlens:views:scm:grouped:view == launchpad && config.gitlens.views.scm.grouped.default != launchpad",
-						"group": "9_gitlens",
-						"order": 2
-					}
-				]
-			}
+			"label": "Set as Default View"
 		},
 		"gitlens.views.scm.grouped.launchpad.visibility.hide": {
-			"label": "Hide Launchpad View",
-			"menus": {
-				"gitlens/views/grouped/visibility": [
-					{
-						"when": "!config.gitlens.views.scm.grouped.hiddenViews.launchpad",
-						"group": "2_gitlens",
-						"order": 10
-					}
-				]
-			}
+			"label": "Hide Launchpad View"
 		},
 		"gitlens.views.scm.grouped.launchpad.visibility.show": {
-			"label": "Show Launchpad View",
-			"menus": {
-				"gitlens/views/grouped/visibility": [
-					{
-						"when": "config.gitlens.views.scm.grouped.hiddenViews.launchpad",
-						"group": "2_gitlens",
-						"order": 10
-					}
-				]
-			}
+			"label": "Show Launchpad View"
 		},
 		"gitlens.views.scm.grouped.refresh": {
 			"label": "Refresh",
@@ -17368,29 +17014,11 @@
 		},
 		"gitlens.views.welcome.close": {
 			"label": "Close Welcome",
-			"icon": "$(x)",
-			"menus": {
-				"view/title": [
-					{
-						"when": "view == gitlens.views.welcome",
-						"group": "navigation",
-						"order": 100
-					}
-				]
-			}
+			"icon": "$(x)"
 		},
 		"gitlens.views.welcome.refresh": {
 			"label": "Refresh",
-			"icon": "$(refresh)",
-			"menus": {
-				"view/title": [
-					{
-						"when": "view == gitlens.views.welcome",
-						"group": "navigation",
-						"order": 99
-					}
-				]
-			}
+			"icon": "$(refresh)"
 		},
 		"gitlens.views.workspaces.addRepos": {
 			"label": "Add Repositories...",
@@ -18543,8 +18171,7 @@
 			}
 		},
 		"gitlens.welcome.simulate.inEditor": {
-			"label": "Simulate Welcome in Editor (Debugging)",
-			"commandPalette": "gitlens:enabled && gitlens:debugging"
+			"label": "Simulate Welcome in Editor (Debugging)"
 		},
 		"gitlens.whatsNew": {
 			"label": "What's New (Release Notes)",
@@ -19571,18 +19198,18 @@
 			"icon": "$(gitlens-branches-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 2
+			"order": 5
 		},
 		"gitlens.views.commitDetails": {
 			"type": "webview",
 			"name": "Inspect",
-			"when": "!gitlens:disabled",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-commit-view)",
 			"initialSize": 6,
-			"visibility": "visible",
-			"container": "gitlensInspect",
-			"order": 0
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 13
 		},
 		"gitlens.views.commits": {
 			"name": "Commits",
@@ -19591,7 +19218,7 @@
 			"icon": "$(gitlens-commits-view)",
 			"visibility": "visible",
 			"container": "scm",
-			"order": 1
+			"order": 3
 		},
 		"gitlens.views.contributors": {
 			"name": "Contributors",
@@ -19600,17 +19227,17 @@
 			"icon": "$(gitlens-contributors-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 7
+			"order": 15
 		},
 		"gitlens.views.drafts": {
 			"name": "Cloud Patches",
-			"when": "!gitlens:untrusted && !gitlens:hasVirtualFolders && gitlens:gk:organization:drafts:enabled && config.gitlens.cloudPatches.enabled",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-cloud-patch)",
 			"initialSize": 2,
 			"visibility": "hidden",
-			"container": "gitlens",
-			"order": 2,
+			"container": "scm",
+			"order": 6,
 			"welcomeContent": [
 				{
 					"contents": "Cloud Patches ᴘʀᴇᴠɪᴇᴡ — privately and securely share code with specific teammates and other developers, accessible from anywhere. Enhance collaboration without adding noise to your repositories."
@@ -19631,23 +19258,23 @@
 		},
 		"gitlens.views.fileHistory": {
 			"name": "File History",
-			"when": "!gitlens:disabled && !(config.gitlens.views.scm.grouped.views.fileHistory || gitlens:views:scm:grouped:views:fileHistory)",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-history-view)",
 			"initialSize": 2,
-			"visibility": "visible",
-			"container": "gitlensInspect",
-			"order": 3
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 9
 		},
 		"gitlens.views.launchpad": {
 			"name": "Launchpad",
-			"when": "!(config.gitlens.views.scm.grouped.views.launchpad || gitlens:views:scm:grouped:views:launchpad)",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-launchpad-view)",
 			"initialSize": 2,
 			"visibility": "hidden",
-			"container": "gitlens",
-			"order": 1,
+			"container": "scm",
+			"order": 4,
 			"welcomeContent": [
 				{
 					"contents": "[Launchpad](command:gitlens.views.launchpad.info \"Learn about Launchpad\") — organizes your pull requests into actionable groups to help you focus and keep your team unblocked.",
@@ -19693,33 +19320,34 @@
 		},
 		"gitlens.views.lineHistory": {
 			"name": "Line History",
-			"when": "!gitlens:disabled && !gitlens:hasVirtualFolders",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-history-view)",
 			"initialSize": 1,
-			"visibility": "collapsed",
-			"container": "gitlensInspect",
-			"order": 2
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 11
 		},
 		"gitlens.views.patchDetails": {
 			"type": "webview",
 			"name": "Patch",
-			"when": "!gitlens:untrusted && config.gitlens.cloudPatches.enabled && gitlens:views:patchDetails:mode",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-cloud-patch)",
 			"initialSize": 24,
-			"container": "gitlensPatch",
+			"visibility": "hidden",
+			"container": "scm",
 			"order": 0
 		},
 		"gitlens.views.pullRequest": {
 			"name": "Pull Request",
-			"when": "!gitlens:disabled && gitlens:views:pullRequest:visible",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(git-pull-request)",
 			"initialSize": 1,
-			"visibility": "visible",
-			"container": "gitlensInspect",
-			"order": 1
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 16
 		},
 		"gitlens.views.remotes": {
 			"name": "Remotes",
@@ -19728,7 +19356,7 @@
 			"icon": "$(gitlens-remotes-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 3
+			"order": 7
 		},
 		"gitlens.views.repositories": {
 			"name": "Repositories",
@@ -19737,7 +19365,7 @@
 			"icon": "$(gitlens-repositories-view)",
 			"visibility": "hidden",
 			"container": "scm",
-			"order": 0
+			"order": 1
 		},
 		"gitlens.views.scm.grouped": {
 			"name": "GitLens",
@@ -19746,7 +19374,7 @@
 			"icon": "$(gitlens-gitlens)",
 			"visibility": "visible",
 			"container": "scm",
-			"order": 8,
+			"order": 17,
 			"welcomeContent": [
 				{
 					"contents": "$(loading~spin) Loading...",
@@ -19864,13 +19492,13 @@
 		},
 		"gitlens.views.searchAndCompare": {
 			"name": "Search & Compare",
-			"when": "!gitlens:disabled && !(config.gitlens.views.scm.grouped.views.searchAndCompare || gitlens:views:scm:grouped:views:searchAndCompare)",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-search-view)",
 			"initialSize": 2,
-			"visibility": "visible",
-			"container": "gitlensInspect",
-			"order": 5,
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 19,
 			"welcomeContent": [
 				{
 					"contents": "Search for commits by [message](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22query%22%3A%22message%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [author](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22query%22%3A%22author%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [SHA](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22query%22%3A%22commit%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [file](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22query%22%3A%22file%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), or [changes](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22query%22%3A%22change%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D)\n\n[Search Commits...](command:gitlens.views.searchAndCompare.searchCommits)",
@@ -19893,7 +19521,7 @@
 			"icon": "$(gitlens-stashes-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 4
+			"order": 10
 		},
 		"gitlens.views.tags": {
 			"name": "Tags",
@@ -19902,39 +19530,39 @@
 			"icon": "$(gitlens-tags-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 5
+			"order": 12
 		},
 		"gitlens.views.timeline": {
 			"type": "webview",
 			"name": "Visual File History",
-			"when": "!gitlens:disabled && (!gitlens:plus:disabled || gitlens:plus:disabled:view:overrides =~ /(?:^|\\|)gitlens\\.views\\.timeline(?:\\||$)/)",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(graph-scatter)",
 			"initialSize": 1,
-			"visibility": "visible",
-			"container": "gitlensInspect",
-			"order": 4
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 18
 		},
 		"gitlens.views.welcome": {
 			"type": "webview",
 			"name": "Welcome",
-			"when": "!gitlens:welcome:inEditor",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-gitlens)",
 			"initialSize": 3,
-			"visibility": "visible",
-			"container": "gitlens",
-			"order": 0
+			"visibility": "hidden",
+			"container": "scm",
+			"order": 2
 		},
 		"gitlens.views.workspaces": {
 			"name": "Cloud Workspaces",
-			"when": "!gitlens:untrusted && !gitlens:hasVirtualFolders",
+			"when": "false",
 			"contextualTitle": "GitLens",
 			"icon": "$(gitlens-workspaces-view)",
 			"initialSize": 2,
 			"visibility": "hidden",
-			"container": "gitlens",
-			"order": 3,
+			"container": "scm",
+			"order": 8,
 			"welcomeContent": [
 				{
 					"contents": "Workspaces ᴘʀᴇᴠɪᴇᴡ — group and manage multiple repositories together, accessible from anywhere, streamlining your workflow.\n\nCreate workspaces just for yourself or share (coming soon in GitLens) them with your team for faster onboarding and better collaboration."
@@ -19960,7 +19588,7 @@
 			"icon": "$(gitlens-worktrees-view)",
 			"visibility": "collapsed",
 			"container": "scm",
-			"order": 6,
+			"order": 14,
 			"welcomeContent": [
 				{
 					"contents": "[Worktrees](https://help.gitkraken.com/gitlens/side-bar/#worktrees-view-pro) ᴾᴿᴼ — minimize context switching by working on multiple branches simultaneously."
