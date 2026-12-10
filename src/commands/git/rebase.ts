@@ -18,7 +18,6 @@ import type { GlRepository } from '../../git/models/repository.js';
 import { getBranchAssociatedPullRequest } from '../../git/utils/-webview/branch.utils.js';
 import { isRebaseTodoEditorEnabled, reopenRebaseTodoEditor } from '../../git/utils/-webview/rebase.utils.js';
 import { showGitErrorMessage } from '../../messages.js';
-import { startAutoRebaseRun } from '../../plus/coretools/conflict/autoRebaseProgress.js';
 import { isSubscriptionTrialOrPaidFromState } from '../../plus/gk/utils/subscription.utils.js';
 import { createQuickPickSeparator } from '../../quickpicks/items/common.js';
 import type { ConfirmToggleQuickPickItem, DirectiveQuickPickItem } from '../../quickpicks/items/directive.js';
@@ -53,7 +52,6 @@ import {
 	confirmOptionsSeparatorLabel,
 	refreshConfirmStepItems,
 } from '../quick-wizard/utils/steps.utils.js';
-import { rebaseStack } from '../rebaseStack.js';
 
 const Steps = {
 	PickRepo: 'rebase-pick-repo',
@@ -119,29 +117,6 @@ export class RebaseGitCommand extends QuickCommand<State> {
 		let autosquash: boolean | undefined;
 		if (interactive || (await state.repo.git.supports('git:rebase:autosquash'))) {
 			autosquash = state.flags.includes('--autosquash');
-		}
-
-		if (state.flags.includes('rebase-stack')) {
-			this.container.telemetry.sendEvent('gitCommand/run', { command: 'rebase' });
-			return rebaseStack(this.container, state.flags.includes('ai-resolve') ? 'ai' : 'manual', {
-				repoPath: state.repo.path,
-				source: 'quick-wizard',
-			});
-		}
-
-		if (state.flags.includes('ai-resolve')) {
-			this.container.telemetry.sendEvent('gitCommand/run', { command: 'rebase' });
-			const svc = this.container.git.getRepositoryService(state.repo.path);
-			// The wizard always rebases the current branch — pass it explicitly so the session record
-			// (and the Resolve panel's run header) carries the branch name.
-			const branch = (await svc.branches.getBranch())?.name;
-			return startAutoRebaseRun(this.container, svc, {
-				upstream: state.destination.ref,
-				branch: branch,
-				updateRefs: updateRefs,
-				autosquash: autosquash,
-				source: { source: 'quick-wizard' },
-			});
 		}
 
 		// If the editor is not enabled, listen for the rebase todo file to be opened and then reopen it with our editor

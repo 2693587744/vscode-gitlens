@@ -14,7 +14,6 @@ import {
 	getPausedOperationVariant,
 	pausedOperationVariantIcons,
 } from '@gitlens/utils/pausedOperation.js';
-import type { ContinueRebaseWithAiCommandArgs } from '../../../../../commands/autoRebase.js';
 import { createCommandLink } from '../../../../../system/commands.js';
 import type { ShowInCommitGraphCommandArgs } from '../../../../plus/graph/registration.js';
 import type { WebviewContext } from '../../../shared/contexts/webview.js';
@@ -313,13 +312,6 @@ export class GlMergeConflictWarning extends LitElement {
 		return this.createPausedOperationCommandLink('open');
 	}
 
-	private get onContinueWithAiUrl() {
-		return createCommandLink<ContinueRebaseWithAiCommandArgs>('gitlens.ai.continueRebase', {
-			repoPath: this.pausedOpStatus?.repoPath,
-			source: 'graph',
-		});
-	}
-
 	private get onShowConflictsUrl() {
 		return this.createPausedOperationCommandLink('showConflicts');
 	}
@@ -570,7 +562,6 @@ export class GlMergeConflictWarning extends LitElement {
 		// later edit/break it encounters mid-run. So the action is offered for any paused rebase, not
 		// just a conflicted or already-staged one — the host's `aiResume` gate is what keeps it from
 		// showing where AI isn't allowed at all.
-		const aiRebase = type === 'rebase' && this.aiResume;
 		// Continue continues in the vein the rebase started: with an automatic session active the
 		// primary resumes it, and the manual continue becomes the secondary instead of the sparkle.
 		const aiPrimary = type === 'rebase' && this.aiResume && this.aiActive && variant !== 'conflicts';
@@ -584,15 +575,6 @@ export class GlMergeConflictWarning extends LitElement {
 						label=${l10n.t('Continue Rebase Manually')}
 						href=${this.onContinueUrl}
 						icon="gl-continue"
-					></action-item>`,
-			)}
-			${when(
-				aiRebase && !aiPrimary,
-				() =>
-					html`<action-item
-						label=${this.aiActive ? l10n.t('Continue Auto-Rebase') : l10n.t('Continue with Auto-Rebase')}
-						href=${this.onContinueWithAiUrl}
-						icon="gl-continue-sparkle"
 					></action-item>`,
 			)}
 			${when(
@@ -652,7 +634,7 @@ export class GlMergeConflictWarning extends LitElement {
 				density="compact"
 				?disabled=${continuing}
 				aria-busy=${continuing ? 'true' : nothing}
-				href=${aiPrimary ? this.onContinueWithAiUrl : this.onContinueUrl}
+				href=${this.onContinueUrl}
 				@click=${this.onContinue}
 				>${
 					continuing ? html`<code-icon icon="loading" modifier="spin" slot="prefix"></code-icon>` : nothing

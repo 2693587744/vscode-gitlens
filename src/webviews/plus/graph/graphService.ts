@@ -13,7 +13,6 @@ import type { GraphBranchesVisibility } from '../../../config.js';
 import type { GlCommands } from '../../../constants.commands.js';
 import type { StoredGraphWipDraft } from '../../../constants.storage.js';
 import type { FeaturePreview } from '../../../features.js';
-import type { ConsultedTool } from '../../../plus/coretools/conflict/consultation.js';
 import type { Subscription } from '../../../plus/gk/models/subscription.js';
 import type { LaunchpadSummaryError, LaunchpadSummaryResult } from '../../../plus/launchpad/launchpadIndicator.js';
 import type { ReferencesQuickPickOptions2 } from '../../../quickpicks/referencePicker.js';
@@ -112,7 +111,7 @@ export type ResolvedFileSummary = {
 	note?: string;
 	/** What AI consulted in the repository before deciding, when the hunk alone was ambiguous — the
 	 *  evidence behind `reasoning`. Absent when it resolved from the conflict's own context. */
-	consulted?: ConsultedTool[];
+	consulted?: { tool: string; reason?: string }[];
 	virtualRef?: VirtualRefShape;
 };
 

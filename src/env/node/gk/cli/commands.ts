@@ -9,7 +9,6 @@ import { serializePullRequest } from '@gitlens/git/utils/pullRequest.utils.js';
 import type { UnifiedDisposable } from '@gitlens/utils/disposable.js';
 import { defer } from '@gitlens/utils/promise.js';
 import type { CompareWithCommandArgs } from '../../../../commands/compareWith.js';
-import type { ComposerCommandArgs } from '../../../../commands/composer.js';
 import type { Container } from '../../../../container.js';
 import { cherryPick, merge, rebase } from '../../../../git/actions/repository.js';
 import type { GlRepository } from '../../../../git/models/repository.js';
@@ -177,23 +176,6 @@ export class CliCommandHandlers implements Disposable {
 	}
 
 	@command('mcp/wip/compose/open')
-	async handleComposeCommand(
-		request: CliCommandRequest | undefined,
-		repo?: GlRepository | undefined,
-	): Promise<CliCommandResponse> {
-		if (request?.cwd && repo == null) {
-			return { stderr: `'${request.cwd}' is an invalid or non-Git directory` };
-		}
-
-		const instructions = request?.args?.[0];
-
-		void executeCommand<ComposerCommandArgs>('gitlens.composeCommits', {
-			repoPath: repo?.path,
-			source: { source: 'mcp', detail: 'mcp/wip/compose/open' },
-			autoComposeInstructions: instructions,
-		});
-	}
-
 	@command('mcp/pr/review/start')
 	async handleStartReviewCommand(
 		request: CliCommandRequest | undefined,

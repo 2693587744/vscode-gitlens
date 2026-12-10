@@ -45,8 +45,6 @@ import { OnboardingService } from './onboarding/onboardingService.js';
 import { UsageTracker } from './onboarding/usageTracker.js';
 import { WalkthroughStateProvider } from './onboarding/walkthroughStateProvider.js';
 import { AIProviderService } from './plus/ai/aiProviderService.js';
-import { AutoRebaseService } from './plus/coretools/conflict/autoRebaseService.js';
-import { StackRebaseService } from './plus/coretools/conflict/stackRebaseService.js';
 import { DraftService } from './plus/drafts/draftsService.js';
 import { AccountAuthenticationProvider } from './plus/gk/authenticationProvider.js';
 import { FeedbackService } from './plus/gk/feedbackService.js';
@@ -541,22 +539,6 @@ export class Container {
 			this._disposables.push((this._drafts = new DraftService(this, this._connection)));
 		}
 		return this._drafts;
-	}
-
-	private _autoRebase: AutoRebaseService | undefined;
-	get autoRebase(): AutoRebaseService {
-		if (this._autoRebase == null) {
-			this._disposables.push((this._autoRebase = new AutoRebaseService(this)));
-		}
-		return this._autoRebase;
-	}
-
-	private _stackRebase: StackRebaseService | undefined;
-	get stackRebase(): StackRebaseService {
-		if (this._stackRebase == null) {
-			this._disposables.push((this._stackRebase = new StackRebaseService(this)));
-		}
-		return this._stackRebase;
 	}
 
 	private _operationOrigins: GitOperationOriginTracker | undefined;

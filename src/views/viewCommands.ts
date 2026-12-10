@@ -1,7 +1,6 @@
 import type { TextDocumentShowOptions } from 'vscode';
 import { Disposable, env, l10n, ProgressLocation, Range, Uri, window, workspace } from 'vscode';
 import { getTempFile } from '@env/platform.js';
-import type { GitBranch } from '@gitlens/git/models/branch.js';
 import { GitCommit } from '@gitlens/git/models/commit.js';
 import type { PullRequest } from '@gitlens/git/models/pullRequest.js';
 import { RemoteResourceType } from '@gitlens/git/models/remoteResource.js';
@@ -31,7 +30,6 @@ import { generateChangelogAndOpenMarkdownDocument } from '../commands/generateCh
 import type { OpenFileAtRevisionCommandArgs } from '../commands/openFileAtRevision.js';
 import type { OpenOnRemoteCommandArgs } from '../commands/openOnRemote.js';
 import type { OpenWorkingFileCommandArgs } from '../commands/openWorkingFile.js';
-import type { RecomposeFromCommitCommandArgs } from '../commands/recomposeFromCommit.js';
 import type { RunTaskOnWorktreeCommandArgs } from '../commands/runTaskOnWorktree.js';
 import type { StartAgentSessionCommandArgs } from '../commands/startAgentSession.js';
 import type { ViewShowBranchComparison } from '../config.js';
@@ -1238,40 +1236,6 @@ export class ViewCommands implements Disposable {
 		if (!node.isAny('commit', 'file-commit')) return;
 
 		await CommitActions.undoCommit(this.container, node.ref);
-	}
-
-	@command('gitlens.composeCommits:views')
-	@debug()
-	private composeCommits(node: UncommittedFileNode) {
-		void executeCommand('gitlens.composeCommits', {
-			repoPath: node.repoPath,
-			source: 'view',
-		});
-	}
-
-	@command('gitlens.ai.recomposeFromCommit:views')
-	@debug()
-	private recomposeFromCommit(node: CommitNode | FileRevisionAsCommitNode) {
-		if (!node.isAny('commit', 'file-commit')) return;
-
-		let branch: GitBranch | undefined;
-		if (node.is('commit')) {
-			branch = node.branch;
-		} else if (node.is('file-commit')) {
-			branch = (node as any)._options?.branch;
-		}
-
-		if (branch == null) {
-			void window.showErrorMessage(l10n.t('Unable to determine branch for commit'));
-			return;
-		}
-
-		void executeCommand<RecomposeFromCommitCommandArgs>('gitlens.ai.recomposeFromCommit', {
-			repoPath: node.repoPath,
-			commitSha: node.commit.sha,
-			branchName: branch.name,
-			source: 'view',
-		});
 	}
 
 	@command('gitlens.unsetRemoteAsDefault:views')

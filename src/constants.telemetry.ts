@@ -20,7 +20,6 @@ import type {
 import type { GraphWalkthroughContextKeys, WalkthroughContextKeys } from './constants.walkthroughs.js';
 import type { FeaturePreviews, FeaturePreviewStatus } from './features.js';
 import type { AgentDescriptor, AgentRoute } from './plus/agents/agentDescriptor.js';
-import type { AutoRebaseUndoRefusalReason } from './plus/coretools/conflict/autoRebase.types.js';
 import type { OrganizationRole } from './plus/gk/models/organization.js';
 import type { Subscription, SubscriptionAccount, SubscriptionStateString } from './plus/gk/models/subscription.js';
 import type { KeplerProviderId } from './plus/kepler/keplerProviders.js';
@@ -1181,7 +1180,7 @@ interface AutoRebaseResumedEvent {
 
 interface AutoRebaseUndoRefusedEvent {
 	/** Why the undo was refused */
-	reason: AutoRebaseUndoRefusalReason;
+	reason: string;
 }
 
 interface StackRebaseLifecycleEvent {

@@ -1077,7 +1077,7 @@ void
 ```typescript
 {
   // Why the undo was refused
-  'reason': 'branch-changed' | 'branch-moved' | 'dirty' | 'no-record' | 'operation-in-progress' | 'unavailable'
+  'reason': string
 }
 ```
 

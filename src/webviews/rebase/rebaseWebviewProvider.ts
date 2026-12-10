@@ -4,7 +4,6 @@ import type { GitCommit } from '@gitlens/git/models/commit.js';
 import type { GitFileConflictStatus } from '@gitlens/git/models/fileStatus.js';
 import type { ConflictDetectionResult } from '@gitlens/git/models/mergeConflicts.js';
 import type { ProcessedRebaseTodo, RebaseTodoAction } from '@gitlens/git/models/rebase.js';
-import { uncommitted } from '@gitlens/git/models/revision.js';
 import { classifyConflictAction } from '@gitlens/git/utils/conflictResolution.utils.js';
 import { getConflictIncomingRef, resolveConflictFilePaths } from '@gitlens/git/utils/pausedOperationStatus.utils.js';
 import { createReference } from '@gitlens/git/utils/reference.utils.js';
@@ -12,16 +11,14 @@ import { getNumericFormat } from '@gitlens/utils/date.js';
 import type { Deferrable } from '@gitlens/utils/debounce.js';
 import { debounce } from '@gitlens/utils/debounce.js';
 import { debug } from '@gitlens/utils/decorators/log.js';
-import { concat, filterMap, find, first, join, last, map } from '@gitlens/utils/iterable.js';
+import { concat, filterMap, find, first, join, map } from '@gitlens/utils/iterable.js';
 import { Logger } from '@gitlens/utils/logger.js';
 import { areEqual } from '@gitlens/utils/object.js';
 import { extname, normalizePath } from '@gitlens/utils/path.js';
 import { formatPlural } from '@gitlens/utils/plural.js';
 import { getSettledValue } from '@gitlens/utils/promise.js';
 import { getAvatarUri, getAvatarUriFromGravatarEmail } from '../../avatars.js';
-import type { ContinueRebaseWithAiCommandArgs } from '../../commands/autoRebase.js';
 import type { DiffWithCommandArgs } from '../../commands/diffWith.js';
-import type { ResolveConflictsCommandArgs } from '../../commands/resolveConflicts.js';
 import type { GlWebviewCommandsOrCommandsWithSuffix } from '../../constants.commands.js';
 import { commitGraphEnabled } from '../../constants.customization.js';
 import type { RebaseEditorTelemetryContext } from '../../constants.telemetry.js';
@@ -47,9 +44,6 @@ import {
 } from '../../git/utils/-webview/rebase.parsing.utils.js';
 import { reopenRebaseTodoEditor } from '../../git/utils/-webview/rebase.utils.js';
 import { showGitErrorMessage } from '../../messages.js';
-import { getRecomposeScopeErrorMessage, resolveRecomposeScope } from '../../plus/coretools/compose/recomposeScope.js';
-import { handoffPendingRebaseRun } from '../../plus/coretools/conflict/autoRebaseProgress.js';
-import { ensurePaidPlan } from '../../plus/gk/utils/-webview/plus.utils.js';
 import { isSubscriptionTrialOrPaidFromState } from '../../plus/gk/utils/subscription.utils.js';
 import { executeCommand, executeCoreCommand } from '../../system/-webview/command.js';
 import { configuration } from '../../system/-webview/configuration.js';
@@ -274,11 +268,14 @@ export class RebaseWebviewProvider implements Disposable {
 			{
 				abort: () => this.onAbort(),
 				continue: () => this.onContinue(),
-				continueWithAi: () => this.onContinueWithAi(),
+				// Customization build: the AI rebase takeover (continue/start with AI) is removed; the
+				// handlers stay registered as no-ops so the RPC contract (and the editor's buttons)
+				// still resolve instead of hanging on an unknown method.
+				continueWithAi: () => Promise.resolve(),
 				search: () => this.onSearch(),
 				skip: () => this.onSkip(),
 				start: () => this.onStart(),
-				startWithAi: () => this.onStartWithAi(),
+				startWithAi: () => Promise.resolve(false),
 				switchToText: () => this.onSwitchToText(),
 				swapOrdering: params => this.onSwapOrdering(params),
 				changeEntry: params => this.onEntryChanged(params),
@@ -292,14 +289,18 @@ export class RebaseWebviewProvider implements Disposable {
 				getMissingCommits: params => this.onGetMissingCommits(params),
 				getConflicts: params => this.onGetConflicts(params),
 				getState: () => this.getState(),
-				recompose: () => this.onRecompose(),
+				recompose: () => {
+					this.onRecompose();
+
+					return Promise.resolve();
+				},
 				dismissCloseWarning: () => this.onDismissCloseWarning(),
 				openConflictFile: params => this.onOpenConflictFile(params),
 				openConflictChanges: params => this.onOpenConflictChanges(params),
 				resolveConflict: params => this.onResolveConflict(params),
 				stageConflict: params => this.onStageConflict(params),
 				resolveAllConflicts: params => this.onResolveAllConflicts(params),
-				resolveConflictsInGraph: () => this.onResolveConflictsInGraph(),
+				resolveConflictsInGraph: () => Promise.resolve(),
 			},
 			buffer,
 			tracker,
@@ -634,18 +635,6 @@ export class RebaseWebviewProvider implements Disposable {
 		}
 	}
 
-	@debug()
-	private async onResolveConflictsInGraph(): Promise<void> {
-		if (!this.container.ai.allowed) return;
-
-		this.host.sendTelemetryEvent('rebaseEditor/action/resolveConflictsInGraph');
-
-		await executeCommand<ResolveConflictsCommandArgs>('gitlens.ai.resolveConflicts', {
-			repoPath: this.repoPath,
-			source: 'rebaseEditor',
-		});
-	}
-
 	private async applyConflictResolution(
 		svc: ReturnType<Container['git']['getRepositoryService']>,
 		path: string,
@@ -702,89 +691,12 @@ export class RebaseWebviewProvider implements Disposable {
 	}
 
 	@debug()
-	private async onContinueWithAi(): Promise<void> {
-		if (!this.container.ai.allowed) return;
-
-		this.host.sendTelemetryEvent('rebaseEditor/action/continueWithAi');
-
-		// Save the document first so any remaining todo edits are what the takeover executes
-		await this._todoDocument.save();
-
-		// The command owns the Pro-plan gate and routes the run's outcome (Resolve panel, summary)
-		void executeCommand<ContinueRebaseWithAiCommandArgs>('gitlens.ai.continueRebase', {
-			repoPath: this.repoPath,
-			source: 'rebaseEditor',
-		});
-	}
-
-	@debug()
-	private async onRecompose(): Promise<void> {
-		// Customization build: recompose opens in the Commit Graph, which is removed. Bail BEFORE the
-		// abort below — otherwise the user's rebase is thrown away and nothing takes its place.
-		if (!commitGraphEnabled) {
-			void window.showInformationMessage(
-				l10n.t('Recompose requires the Commit Graph, which has been removed from this build.'),
-			);
-
-			return;
-		}
-
-		this.host.sendTelemetryEvent('rebaseEditor/action/recompose', {
-			'context.session.duration': this.getSessionDuration(),
-		});
-
-		// Capture everything derived from the todo document BEFORE aborting — the abort clears it.
-		const { processed } = this._todoDocument.parsed;
-
-		const firstShortSha = first(processed.commits.keys())!;
-		const ontoShortSha = this._enrichment.onto!.sha;
-
-		// Get the base commit SHA from the onto commit (the commit we're rebasing onto)
-		const headShortSha = last(processed.commits.keys())!;
-		const { commits } = await this.getAndUpdateCommits([headShortSha, ontoShortSha, firstShortSha]);
-
-		const ontoCommit = commits.get(ontoShortSha)!;
-		const firstCommit = commits.get(firstShortSha)!;
-
-		let baseCommitSha = ontoCommit.sha;
-		if (!firstCommit.parents.includes(baseCommitSha)) {
-			baseCommitSha = firstCommit.parents[0];
-		}
-
-		const headCommitSha = commits.get(headShortSha)!.sha;
-		const repoPath = this.repoPath;
-		const branchName = this._branchName ?? undefined;
-
-		// Abort FIRST (the user confirmed "Abort > Recompose") — the abort restores HEAD to the
-		// branch at its original tip, which is exactly the state the inline compose resolver
-		// requires. Mid-rebase HEAD is detached, so resolving before the abort could never go
-		// inline. The range endpoints are the original pre-rebase shas, which the abort restores.
-		await this.onAbort();
-
-		const repo = this.container.git.getRepository(repoPath);
-		const resolved =
-			repo != null
-				? await resolveRecomposeScope(this.container, repo.git, {
-						branchName: branchName,
-						range: { base: baseCommitSha, head: headCommitSha },
-						includeWip: false,
-					})
-				: undefined;
-
-		if (resolved?.ok) {
-			void executeCommand('gitlens.showGraph', {
-				action: 'enter-compose',
-				target: { sha: uncommitted, worktreePath: repoPath },
-				composeScope: { shas: resolved.shas, includeWip: resolved.includeWip },
-				source: { source: 'rebaseEditor' },
-			});
-		} else {
-			void window.showErrorMessage(
-				resolved != null
-					? getRecomposeScopeErrorMessage(resolved, { type: 'rebase-aborted' })
-					: l10n.t('Unable to recompose: Repository not found. The rebase was aborted.'),
-			);
-		}
+	private onRecompose(): void {
+		// Customization build: recompose opened in the Commit Graph, which is removed from this build,
+		// so there is nothing left to hand off to.
+		void window.showInformationMessage(
+			l10n.t('Recompose requires the Commit Graph, which has been removed from this build.'),
+		);
 	}
 
 	@command('gitlens.pausedOperation.showConflicts:')
@@ -832,73 +744,6 @@ export class RebaseWebviewProvider implements Disposable {
 
 		await this._todoDocument.save();
 		await closeTab(this._todoDocument.uri);
-	}
-
-	private _handingOff = false;
-
-	@debug()
-	private async onStartWithAi(): Promise<boolean> {
-		// `ensureAvailable`'s running-session check only protects once a session is tracked, so
-		// guard the whole pre-flight window against a double-click
-		if (this._handingOff) return false;
-
-		this._handingOff = true;
-
-		// A response must ALWAYS go back — the dispatcher doesn't respond for a throwing handler,
-		// which would leave the webview's request pending and its button stuck in loading
-		try {
-			this.host.sendTelemetryEvent('rebaseEditor/action/startWithAi', {
-				'context.session.duration': this.getSessionDuration(),
-			});
-
-			if (
-				!(await ensurePaidPlan(this.container, l10n.t('Auto-Rebase is a Pro feature.'), {
-					source: 'rebaseEditor',
-				}))
-			) {
-				return false;
-			}
-
-			// Save first — saving doesn't release git (only closing the tab does), so a failure here
-			// leaves the editor open with no run started
-			await this._todoDocument.save();
-
-			// The run resolves only when it reaches a terminal phase (potentially much later), so
-			// respond as soon as its fate is knowable: either `release` ran (the handoff is underway
-			// and this tab is closing) or the run settled first (a pre-flight refusal — the editor
-			// stays open and the button re-enables). The run itself continues past this provider's
-			// disposal; `runAndRoute` owns surfacing its outcome.
-			let released = false;
-			let onReleased!: () => void;
-			const releasedPromise = new Promise<void>(resolve => (onReleased = resolve));
-
-			const svc = this.container.git.getRepositoryService(this.repoPath);
-			const run = handoffPendingRebaseRun(this.container, svc, { source: 'rebaseEditor' }, async () => {
-				this._closing = true;
-				try {
-					await closeTab(this._todoDocument.uri);
-				} catch (ex) {
-					// The editor is still open and live — a lingering `_closing` would freeze its
-					// state updates
-					this._closing = false;
-					throw ex;
-				}
-				// Signaled only once the tab actually closed — a `closeTab` failure rejects the
-				// release instead, failing the run (git stays blocked on the still-open editor), so
-				// the race below settles via `run` and the button re-enables rather than reporting
-				// started with a stuck spinner
-				released = true;
-				onReleased();
-			});
-
-			await Promise.race([run, releasedPromise]);
-			return released;
-		} catch (ex) {
-			Logger.error(ex, 'onStartWithAi');
-			return false;
-		} finally {
-			this._handingOff = false;
-		}
 	}
 
 	@debug()
