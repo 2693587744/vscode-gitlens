@@ -2,7 +2,7 @@
 	"name": "gitlens",
 	"displayName": "%gitlens.displayName%",
 	"description": "%gitlens.description%",
-	"version": "19.99.9",
+	"version": "19.99.10",
 	"engines": {
 		"node": ">= 24",
 		"pnpm": ">= 11.0.0",
@@ -5163,7 +5163,7 @@
 					},
 					"gitlens.virtualRepositories.enabled": {
 						"type": "boolean",
-						"default": true,
+						"default": false,
 						"markdownDescription": "%config.virtualRepositories.enabled.markdownDescription%",
 						"scope": "window",
 						"order": 70

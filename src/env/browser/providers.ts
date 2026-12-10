@@ -63,13 +63,8 @@ export function getSupportedWorkspacesStorageProvider(
 // `GkMcpRegistrar` interface (which the real Node service `implements`), letting shared code read
 // `container.gkMcp?.isRegistration*` in both builds while TS keeps the stub from drifting from the service.
 export type GkCliService = never;
-export type { GkMcpRegistrar as GkMcpService } from '../../plus/gk/utils/-webview/mcp.utils.js';
 
 export function getGkCliService(_container: Container): undefined {
-	return undefined;
-}
-
-export function getGkMcpService(_container: Container, _gkCli: GkCliService): undefined {
 	return undefined;
 }
 

@@ -241,7 +241,8 @@ export class AgentsService {
 						manualActivation: getManualActivationHint(hostGkAgent.name),
 					}
 				: undefined;
-		const bundleCapable = this.container.gkMcp?.isRegistrationCapable ?? false;
+		// Customization build: MCP is removed
+		const bundleCapable = false;
 
 		// The Claude Code Extension runs on the Claude Code CLI, so when that CLI is installed its MCP/hooks
 		// state is reflected onto the extension row (read-only in the UI; managed from the CLI row).

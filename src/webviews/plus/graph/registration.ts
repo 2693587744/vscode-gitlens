@@ -104,7 +104,8 @@ export function registerGraphCommandStubs(): Disposable {
 		registerCommand('gitlens.showGitHealth', notAvailable),
 		registerCommand('gitlens.showGraph', notAvailable),
 		registerCommand('gitlens.showGraphPage', notAvailable),
-		registerCommand('gitlens.showGraphView', notAvailable),
+		// `gitlens.showGraphView` is intentionally absent: `ShowViewCommand` already registers it, and a
+		// second registration throws "command already exists", aborting the rest of the command set.
 		registerCommand('gitlens.showInCommitGraph', notAvailable),
 		registerCommand('gitlens.showInCommitGraphView', notAvailable),
 		registerCommand('gitlens.graph.refresh', notAvailable),

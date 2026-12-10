@@ -26,10 +26,8 @@ import { GlCliGitProvider } from './git/cliGitProvider.js';
 import { VslsGitProvider } from './git/vslsGitProvider.js';
 import { GkCliService } from './gk/cli/gkCliService.js';
 import { runCLICommand } from './gk/cli/utils.js';
-import { GkMcpService } from './gk/mcp/gkMcpService.js';
 
 export type { GkCliService } from './gk/cli/gkCliService.js';
-export type { GkMcpService } from './gk/mcp/gkMcpService.js';
 import { LocalRepositoryLocationProvider } from './gk/localRepositoryLocationProvider.js';
 import { LocalSharedGkStorageLocationProvider } from './gk/localSharedGkStorageLocationProvider.js';
 import { LocalGkWorkspacesSharedStorageProvider } from './gk/localWorkspacesSharedStorageProvider.js';
@@ -101,10 +99,6 @@ export function getSupportedWorkspacesStorageProvider(
 
 export function getGkCliService(container: Container): GkCliService {
 	return new GkCliService(container);
-}
-
-export function getGkMcpService(container: Container, gkCli: GkCliService): GkMcpService {
-	return new GkMcpService(container, gkCli);
 }
 
 export function getAgentSessionProviders(container: Container): AgentSessionProvider[] {

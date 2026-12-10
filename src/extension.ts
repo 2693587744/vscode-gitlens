@@ -35,21 +35,14 @@ import type {
 import type { CreatePullRequestOnRemoteCommandArgs } from './commands/createPullRequestOnRemote.js';
 import type { OpenIssueOnRemoteCommandArgs } from './commands/openIssueOnRemote.js';
 import type { OpenPullRequestOnRemoteCommandArgs } from './commands/openPullRequestOnRemote.js';
-import { aiEnabled, commitGraphEnabled } from './constants.customization.js';
+import { commitGraphEnabled } from './constants.customization.js';
 import { trackableSchemes } from './constants.js';
 import { SyncedStorageKeys } from './constants.storage.js';
 import { Container } from './container.js';
 import { setFeatureFlagTelemetryGlobalAttributes } from './featureFlags/featureFlagService.js';
 import { isGitUri } from './git/gitUri.js';
-import {
-	showCursorMcpCleanupMessage,
-	showDebugLoggingWarningMessage,
-	showMcpMessage,
-	showPreReleaseExpiredErrorMessage,
-	showWhatsNewMessage,
-} from './messages.js';
+import { showDebugLoggingWarningMessage, showPreReleaseExpiredErrorMessage, showWhatsNewMessage } from './messages.js';
 import { registerPartnerActionRunners } from './partners.js';
-import { needsCursorMcpCleanupNotice } from './plus/gk/utils/-webview/mcp.utils.js';
 import { registerResourceUsage } from './resourceUsage.js';
 import { settingsMigrations } from './settingsMigrations.js';
 import { executeCommand, executeCoreCommand, registerCommands } from './system/-webview/command.js';
@@ -238,10 +231,6 @@ export async function activate(context: ExtensionContext): Promise<GitLensApi | 
 		}
 
 		void showWhatsNew(container, gitlensVersion, prerelease, previousVersion);
-		// Customization build: MCP (and the notice about it) is removed along with AI
-		if (aiEnabled) {
-			showMcp(container, gitlensVersion, previousVersion);
-		}
 		closeStaleGraphTabs();
 		void applyPendingLegacyViewHiding(container);
 
@@ -598,23 +587,4 @@ async function showWhatsNew(
 			container.context.subscriptions.push(disposable);
 		}
 	}
-}
-
-function showMcp(container: Container, version: string, previousVersion: string | undefined): void {
-	if (needsCursorMcpCleanupNotice(container)) {
-		void showCursorMcpCleanupMessage();
-		return;
-	}
-
-	if (
-		isWeb ||
-		previousVersion == null ||
-		version === previousVersion ||
-		compare(version, previousVersion) !== 1 ||
-		satisfies(fromString(previousVersion), '>= 17.5')
-	) {
-		return;
-	}
-
-	void showMcpMessage(container, version);
 }

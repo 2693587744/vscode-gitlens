@@ -2,7 +2,6 @@ import type { Disposable } from 'vscode';
 import { env } from 'vscode';
 import type { WebviewTelemetryContext } from '../../constants.telemetry.js';
 import type { Container } from '../../container.js';
-import { needsCursorMcpCleanupNotice } from '../../plus/gk/utils/-webview/mcp.utils.js';
 import { registerCommand } from '../../system/-webview/command.js';
 import { getContext } from '../../system/-webview/context.js';
 import type { EventVisibilityBuffer, SubscriptionTracker } from '../rpc/eventVisibilityBuffer.js';
@@ -93,7 +92,8 @@ export class WelcomeWebviewProvider implements WebviewProvider<State, State, Wel
 	}
 
 	private getMcpCanAutoRegister(): boolean {
-		return this.container.gkMcp?.isRegistrationAllowed ?? false;
+		// Customization build: MCP is removed
+		return false;
 	}
 
 	private isCliInstalled(): boolean {
@@ -101,10 +101,11 @@ export class WelcomeWebviewProvider implements WebviewProvider<State, State, Wel
 	}
 
 	private getMcpNeedsInstall(): boolean {
-		return !this.getMcpCanAutoRegister() || !this.isCliInstalled();
+		return false;
 	}
 
 	private getMcpShowCleanupNotice(): boolean {
-		return needsCursorMcpCleanupNotice(this.container);
+		// Customization build: MCP is removed
+		return false;
 	}
 }
