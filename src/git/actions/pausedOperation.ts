@@ -4,7 +4,7 @@ import type { GitPausedOperationStatus } from '@gitlens/git/models/pausedOperati
 import { uncommitted } from '@gitlens/git/models/revision.js';
 import { getReferenceLabel } from '@gitlens/git/utils/reference.utils.js';
 import { getRepositoryKey } from '@gitlens/utils/uri.js';
-import { autoOpenPausedOperationInGraph } from '../../constants.customization.js';
+import { autoOpenPausedOperationInGraph, commitGraphEnabled } from '../../constants.customization.js';
 import type { Source } from '../../constants.telemetry.js';
 import type { Container } from '../../container.js';
 import { getFeaturePreviewStatus } from '../../features.js';
@@ -254,7 +254,10 @@ async function continuePausedOperationCore(
 			// same "CONFLICT"/"could not apply" text as a refusal, so the reason can't tell them apart. Ask
 			// the repo instead: warn only when nothing actually moved, otherwise the operation advanced and
 			// simply stopped again further along, which the paused-op surface already shows.
-			if (!(await hasPausedOperationProgressed(svc, ex.details.operation))) {
+			// Customization build: with the Commit Graph removed there is no paused-op surface to land on
+			// afterwards, so always surface the git message — otherwise a still-paused repo with no
+			// feedback is the only outcome the user sees.
+			if (!commitGraphEnabled || !(await hasPausedOperationProgressed(svc, ex.details.operation))) {
 				void window.showWarningMessage(ex.localizedMessage);
 			}
 			void showPausedOperationStatus(container, svc.path, { source: source });

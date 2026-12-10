@@ -1,9 +1,7 @@
 import { l10n, window } from 'vscode';
-import { commitGraphEnabled } from '../constants.customization.js';
 import type { Container } from '../container.js';
 import { command, executeCommand, executeCoreCommand } from '../system/-webview/command.js';
 import { getContext } from '../system/-webview/context.js';
-import type { GraphWebviewShowingArgs } from '../webviews/plus/graph/registration.js';
 import type { WelcomeWebviewShowingArgs } from '../webviews/welcome/registration.js';
 import { GlCommandBase } from './commandBase.js';
 import type { CommandContext } from './commandContext.js';
@@ -91,14 +89,8 @@ export class ShowViewCommand extends GlCommandBase {
 				await this.waitForRepo();
 				return this.container.views.showView('fileHistory');
 			case 'gitlens.showGraphView':
-				// Customization build: the Commit Graph view is never registered, so there is nothing to show
-				if (!commitGraphEnabled) return;
-
-				// The Commit Graph shows its own in-view empty state (Open a Folder / Clone / Start a New
-				// Project) when there's no repo, so skip the redundant "No repository detected" notification —
-				// just wait for discovery so we don't flash the empty state before repos are known.
-				await this.waitForRepo();
-				return this.container.views.graph.show(undefined, ...(args as GraphWebviewShowingArgs));
+				// Customization build: the Commit Graph view is removed, so there is nothing to show
+				return;
 			case 'gitlens.showLaunchpadView':
 				return this.container.views.showView('launchpad');
 			case 'gitlens.showLineHistoryView':

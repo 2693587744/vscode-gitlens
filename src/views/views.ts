@@ -22,7 +22,6 @@ import { configuration } from '../system/-webview/configuration.js';
 import { getContext, setContext } from '../system/-webview/context.js';
 import { getViewFocusCommand } from '../system/-webview/vscode/views.js';
 import { registerCommitDetailsWebviewView } from '../webviews/commitDetails/registration.js';
-import { registerGraphWebviewView } from '../webviews/plus/graph/registration.js';
 import { registerPatchDetailsWebviewView } from '../webviews/plus/patchDetails/registration.js';
 import { registerTimelineWebviewView } from '../webviews/plus/timeline/registration.js';
 import type { WebviewsController } from '../webviews/webviewsController.js';
@@ -162,9 +161,17 @@ export class Views implements Disposable {
 			const disposable = once(container.onReady)(() => {
 				disposable?.dispose();
 				setTimeout(() => {
-					executeCoreCommand(getViewFocusCommand('gitlens.views.scm.grouped'), { preserveFocus: true });
-					if (newInstall) {
-						executeCoreCommand(getViewFocusCommand('gitlens.views.graph'), { preserveFocus: true });
+					executeCoreCommand(getViewFocusCommand('gitlens.views.scm.grouped'), { preserveFocus: true }).then(
+						undefined,
+						() => {},
+					);
+					// Customization build: the Graph view isn't registered, so focusing it would reject
+					// unhandled — the SCM/grouped view above is the only landing spot on a new install
+					if (newInstall && commitGraphEnabled) {
+						executeCoreCommand(getViewFocusCommand('gitlens.views.graph'), { preserveFocus: true }).then(
+							undefined,
+							() => {},
+						);
 					}
 				}, 0);
 			});
@@ -481,8 +488,6 @@ export class Views implements Disposable {
 	private registerWebviewViews(webviews: WebviewsController) {
 		return [
 			(this._commitDetailsView = registerCommitDetailsWebviewView(webviews)),
-			// Customization build: the Commit Graph view is removed, so it is never registered
-			...(commitGraphEnabled ? [(this._graphView = registerGraphWebviewView(webviews))] : []),
 			(this._patchDetailsView = registerPatchDetailsWebviewView(webviews)),
 			(this._timelineView = registerTimelineWebviewView(webviews)),
 			(this._welcomeView = registerWelcomeWebviewView(webviews)),
@@ -779,11 +784,6 @@ export class Views implements Disposable {
 	private _fileHistoryView!: FileHistoryView | undefined;
 	get fileHistory(): FileHistoryView {
 		return this._fileHistoryView ?? this.getScmGroupedView('fileHistory');
-	}
-
-	private _graphView!: ReturnType<typeof registerGraphWebviewView>;
-	get graph(): ReturnType<typeof registerGraphWebviewView> {
-		return this._graphView;
 	}
 
 	private _launchpadView!: LaunchpadView | undefined;

@@ -2,7 +2,7 @@
 	"name": "gitlens",
 	"displayName": "%gitlens.displayName%",
 	"description": "%gitlens.description%",
-	"version": "19.99.1",
+	"version": "19.99.5",
 	"engines": {
 		"node": ">= 24",
 		"pnpm": ">= 11.0.0",
@@ -5945,430 +5945,354 @@
 			{
 				"command": "gitlens.agents.allowPermission",
 				"title": "%command.gitlens.agents.allowPermission.title%",
-				"category": "%command.category%",
 				"icon": "$(check)"
 			},
 			{
 				"command": "gitlens.agents.alwaysAllowPermission",
 				"title": "%command.gitlens.agents.alwaysAllowPermission.title%",
-				"category": "%command.category%",
 				"icon": "$(check-all)"
 			},
 			{
 				"command": "gitlens.agents.approvePlan",
 				"title": "%command.gitlens.agents.approvePlan.title%",
-				"category": "%command.category%",
 				"icon": "$(check)"
 			},
 			{
 				"command": "gitlens.agents.archiveSession",
 				"title": "%command.gitlens.agents.archiveSession.title%",
-				"category": "%command.category%",
 				"icon": "$(archive)"
 			},
 			{
 				"command": "gitlens.agents.copyLastPrompt",
 				"title": "%command.gitlens.agents.copyLastPrompt.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.agents.copySessionId",
 				"title": "%command.gitlens.agents.copySessionId.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.agents.denyPermission",
 				"title": "%command.gitlens.agents.denyPermission.title%",
-				"category": "%command.category%",
 				"icon": "$(close)"
 			},
 			{
 				"command": "gitlens.agents.focusSessionWorktreeInGraph",
 				"title": "%command.gitlens.agents.focusSessionWorktreeInGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(target)"
 			},
 			{
 				"command": "gitlens.agents.installHooks",
-				"title": "%command.gitlens.agents.installHooks.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.agents.installHooks.title%"
 			},
 			{
 				"command": "gitlens.agents.installHooksForAgent",
-				"title": "%command.gitlens.agents.installHooksForAgent.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.agents.installHooksForAgent.title%"
 			},
 			{
 				"command": "gitlens.agents.openPlanFile",
 				"title": "%command.gitlens.agents.openPlanFile.title%",
-				"category": "%command.category%",
 				"icon": "$(tasklist)"
 			},
 			{
 				"command": "gitlens.agents.openSession",
 				"title": "%command.gitlens.agents.openSession.title%",
-				"category": "%command.category%",
 				"icon": "$(robot)"
 			},
 			{
 				"command": "gitlens.agents.openSessionWorktreeInNewWindow",
 				"title": "%command.gitlens.agents.openSessionWorktreeInNewWindow.title%",
-				"category": "%command.category%",
 				"icon": "$(empty-window)"
 			},
 			{
 				"command": "gitlens.agents.openWorktree",
 				"title": "%command.gitlens.agents.openWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(window)"
 			},
 			{
 				"command": "gitlens.agents.openWorktreeInNewWindow",
 				"title": "%command.gitlens.agents.openWorktreeInNewWindow.title%",
-				"category": "%command.category%",
 				"icon": "$(empty-window)"
 			},
 			{
 				"command": "gitlens.agents.rejectPlan",
 				"title": "%command.gitlens.agents.rejectPlan.title%",
-				"category": "%command.category%",
 				"icon": "$(close)"
 			},
 			{
 				"command": "gitlens.agents.resumeSession",
 				"title": "%command.gitlens.agents.resumeSession.title%",
-				"category": "%command.category%",
 				"icon": "$(debug-continue)"
 			},
 			{
 				"command": "gitlens.agents.resumeSessionInExtension",
 				"title": "%command.gitlens.agents.resumeSessionInExtension.title%",
-				"category": "%command.category%",
 				"icon": "$(extensions)"
 			},
 			{
 				"command": "gitlens.agents.resumeSessionInTerminal",
 				"title": "%command.gitlens.agents.resumeSessionInTerminal.title%",
-				"category": "%command.category%",
 				"icon": "$(terminal)"
 			},
 			{
 				"command": "gitlens.agents.showSessionWorktreeInGraph",
 				"title": "%command.gitlens.agents.showSessionWorktreeInGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.agents.switchDefaultAgent",
 				"title": "%command.gitlens.agents.switchDefaultAgent.title%",
-				"category": "%command.category%",
 				"icon": "$(arrow-swap)"
 			},
 			{
 				"command": "gitlens.agents.uninstallHooks",
-				"title": "%command.gitlens.agents.uninstallHooks.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.agents.uninstallHooks.title%"
 			},
 			{
 				"command": "gitlens.agents.uninstallHooksForAgent",
-				"title": "%command.gitlens.agents.uninstallHooksForAgent.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.agents.uninstallHooksForAgent.title%"
 			},
 			{
 				"command": "gitlens.ai.autoRebase",
-				"title": "%command.gitlens.ai.autoRebase.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.autoRebase.title%"
 			},
 			{
 				"command": "gitlens.ai.autoRebase.undo",
-				"title": "%command.gitlens.ai.autoRebase.undo.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.autoRebase.undo.title%"
 			},
 			{
 				"command": "gitlens.ai.autoRebaseStack",
-				"title": "%command.gitlens.ai.autoRebaseStack.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.autoRebaseStack.title%"
 			},
 			{
 				"command": "gitlens.ai.connectAgents",
-				"title": "%command.gitlens.ai.connectAgents.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.connectAgents.title%"
 			},
 			{
 				"command": "gitlens.ai.continueRebase",
-				"title": "%command.gitlens.ai.continueRebase.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.continueRebase.title%"
 			},
 			{
 				"command": "gitlens.ai.continueRebase:views",
 				"title": "%command.gitlens.ai.continueRebase:views.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-continue-sparkle)"
 			},
 			{
 				"command": "gitlens.ai.enable",
-				"title": "%command.gitlens.ai.enable.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.enable.title%"
 			},
 			{
 				"command": "gitlens.ai.explainBranch",
-				"title": "%command.gitlens.ai.explainBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.explainBranch.title%"
 			},
 			{
 				"command": "gitlens.ai.explainBranch:graph",
 				"title": "%command.gitlens.ai.explainBranch:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainBranch:views",
 				"title": "%command.gitlens.ai.explainBranch:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainCommit",
-				"title": "%command.gitlens.ai.explainCommit.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.explainCommit.title%"
 			},
 			{
 				"command": "gitlens.ai.explainCommit:graph",
 				"title": "%command.gitlens.ai.explainCommit:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainCommit:views",
 				"title": "%command.gitlens.ai.explainCommit:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainStash",
-				"title": "%command.gitlens.ai.explainStash.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.explainStash.title%"
 			},
 			{
 				"command": "gitlens.ai.explainStash:graph",
 				"title": "%command.gitlens.ai.explainStash:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainStash:views",
 				"title": "%command.gitlens.ai.explainStash:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainUnpushed:graph",
 				"title": "%command.gitlens.ai.explainUnpushed:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainUnpushed:views",
 				"title": "%command.gitlens.ai.explainUnpushed:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainWip",
-				"title": "%command.gitlens.ai.explainWip.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.explainWip.title%"
 			},
 			{
 				"command": "gitlens.ai.explainWip:graph",
 				"title": "%command.gitlens.ai.explainWip:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.explainWip:views",
 				"title": "%command.gitlens.ai.explainWip:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.feedback.helpful",
 				"title": "%command.gitlens.ai.feedback.helpful.title%",
-				"category": "%command.category%",
 				"icon": "$(thumbsup)"
 			},
 			{
 				"command": "gitlens.ai.feedback.helpful.chosen",
 				"title": "%command.gitlens.ai.feedback.helpful.chosen.title%",
-				"category": "%command.category%",
 				"icon": "$(thumbsup-filled)"
 			},
 			{
 				"command": "gitlens.ai.feedback.unhelpful",
 				"title": "%command.gitlens.ai.feedback.unhelpful.title%",
-				"category": "%command.category%",
 				"icon": "$(thumbsdown)"
 			},
 			{
 				"command": "gitlens.ai.feedback.unhelpful.chosen",
 				"title": "%command.gitlens.ai.feedback.unhelpful.chosen.title%",
-				"category": "%command.category%",
 				"icon": "$(thumbsdown-filled)"
 			},
 			{
 				"command": "gitlens.ai.generateChangelog",
-				"title": "%command.gitlens.ai.generateChangelog.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.generateChangelog.title%"
 			},
 			{
 				"command": "gitlens.ai.generateChangelog:views",
 				"title": "%command.gitlens.ai.generateChangelog:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.generateChangelogFrom:graph",
 				"title": "%command.gitlens.ai.generateChangelogFrom:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.generateChangelogFrom:views",
 				"title": "%command.gitlens.ai.generateChangelogFrom:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.generateChangelogFromCommits:graph",
 				"title": "%command.gitlens.ai.generateChangelogFromCommits:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.generateCommitMessage",
-				"title": "%command.gitlens.ai.generateCommitMessage.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.generateCommitMessage.title%"
 			},
 			{
 				"command": "gitlens.ai.generateCommitMessage:scm",
 				"title": "%command.gitlens.ai.generateCommitMessage:scm.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.mcp.install",
-				"title": "%command.gitlens.ai.mcp.install.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.mcp.install.title%"
 			},
 			{
 				"command": "gitlens.ai.mcp.installForAgent",
-				"title": "%command.gitlens.ai.mcp.installForAgent.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.mcp.installForAgent.title%"
 			},
 			{
 				"command": "gitlens.ai.mcp.installForAllAgents",
-				"title": "%command.gitlens.ai.mcp.installForAllAgents.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.mcp.installForAllAgents.title%"
 			},
 			{
 				"command": "gitlens.ai.mcp.reinstall",
-				"title": "%command.gitlens.ai.mcp.reinstall.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.mcp.reinstall.title%"
 			},
 			{
 				"command": "gitlens.ai.mcp.uninstallForAgent",
-				"title": "%command.gitlens.ai.mcp.uninstallForAgent.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.mcp.uninstallForAgent.title%"
 			},
 			{
 				"command": "gitlens.ai.purchaseCredits",
-				"title": "%command.gitlens.ai.purchaseCredits.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.purchaseCredits.title%"
 			},
 			{
 				"command": "gitlens.ai.recomposeBranch",
-				"title": "%command.gitlens.ai.recomposeBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.recomposeBranch.title%"
 			},
 			{
 				"command": "gitlens.ai.recomposeBranch:graph",
 				"title": "%command.gitlens.ai.recomposeBranch:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.recomposeBranch:views",
 				"title": "%command.gitlens.ai.recomposeBranch:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.recomposeFromCommit",
-				"title": "%command.gitlens.ai.recomposeFromCommit.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.recomposeFromCommit.title%"
 			},
 			{
 				"command": "gitlens.ai.recomposeFromCommit:graph",
 				"title": "%command.gitlens.ai.recomposeFromCommit:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.recomposeFromCommit:views",
 				"title": "%command.gitlens.ai.recomposeFromCommit:views.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.recomposeSelectedCommits",
-				"title": "%command.gitlens.ai.recomposeSelectedCommits.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.recomposeSelectedCommits.title%"
 			},
 			{
 				"command": "gitlens.ai.recomposeSelectedCommits:graph",
 				"title": "%command.gitlens.ai.recomposeSelectedCommits:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(sparkle)"
 			},
 			{
 				"command": "gitlens.ai.resolveAllConflicts:graph",
 				"title": "%command.gitlens.ai.resolveAllConflicts:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-merge)"
 			},
 			{
 				"command": "gitlens.ai.resolveConflicts",
-				"title": "%command.gitlens.ai.resolveConflicts.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.resolveConflicts.title%"
 			},
 			{
 				"command": "gitlens.ai.resolveConflicts:graph",
 				"title": "%command.gitlens.ai.resolveConflicts:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-merge)"
 			},
 			{
 				"command": "gitlens.ai.resolveConflicts:views",
 				"title": "%command.gitlens.ai.resolveConflicts:views.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-merge)"
 			},
 			{
 				"command": "gitlens.ai.resolveConflicts.multi:graph",
 				"title": "%command.gitlens.ai.resolveConflicts.multi:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-merge)"
 			},
 			{
 				"command": "gitlens.ai.switchProvider",
-				"title": "%command.gitlens.ai.switchProvider.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.switchProvider.title%"
 			},
 			{
 				"command": "gitlens.ai.switchProvider:scm",
-				"title": "%command.gitlens.ai.switchProvider:scm.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.ai.switchProvider:scm.title%"
 			},
 			{
 				"command": "gitlens.annotations.nextChange",
@@ -7273,803 +7197,663 @@
 			},
 			{
 				"command": "gitlens.gk.switchOrganization",
-				"title": "%command.gitlens.gk.switchOrganization.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.gk.switchOrganization.title%"
 			},
 			{
 				"command": "gitlens.graph.addAuthor",
 				"title": "%command.gitlens.graph.addAuthor.title%",
-				"category": "%command.category%",
 				"icon": "$(person-add)"
 			},
 			{
 				"command": "gitlens.graph.applySavedLayout",
-				"title": "%command.gitlens.graph.applySavedLayout.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.applySavedLayout.title%"
 			},
 			{
 				"command": "gitlens.graph.cherryPick",
 				"title": "%command.gitlens.graph.cherryPick.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.cherryPick.multi",
 				"title": "%command.gitlens.graph.cherryPick.multi.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.columnAuthorOff",
 				"title": "%command.gitlens.graph.columnAuthorOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnAuthorOn",
-				"title": "%command.gitlens.graph.columnAuthorOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnAuthorOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnChangesOff",
 				"title": "%command.gitlens.graph.columnChangesOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnChangesOn",
-				"title": "%command.gitlens.graph.columnChangesOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnChangesOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnDateTimeOff",
 				"title": "%command.gitlens.graph.columnDateTimeOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnDateTimeOn",
-				"title": "%command.gitlens.graph.columnDateTimeOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnDateTimeOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnGraphCompact",
-				"title": "%command.gitlens.graph.columnGraphCompact.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnGraphCompact.title%"
 			},
 			{
 				"command": "gitlens.graph.columnGraphDefault",
-				"title": "%command.gitlens.graph.columnGraphDefault.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnGraphDefault.title%"
 			},
 			{
 				"command": "gitlens.graph.columnGraphGroup",
-				"title": "%command.gitlens.graph.columnGraphGroup.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnGraphGroup.title%"
 			},
 			{
 				"command": "gitlens.graph.columnGraphOff",
 				"title": "%command.gitlens.graph.columnGraphOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnGraphOn",
-				"title": "%command.gitlens.graph.columnGraphOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnGraphOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnGraphUngroup",
-				"title": "%command.gitlens.graph.columnGraphUngroup.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnGraphUngroup.title%"
 			},
 			{
 				"command": "gitlens.graph.columnMessageOff",
 				"title": "%command.gitlens.graph.columnMessageOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnMessageOn",
-				"title": "%command.gitlens.graph.columnMessageOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnMessageOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnRefGroup",
-				"title": "%command.gitlens.graph.columnRefGroup.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnRefGroup.title%"
 			},
 			{
 				"command": "gitlens.graph.columnRefOff",
 				"title": "%command.gitlens.graph.columnRefOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnRefOn",
-				"title": "%command.gitlens.graph.columnRefOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnRefOn.title%"
 			},
 			{
 				"command": "gitlens.graph.columnRefUngroup",
-				"title": "%command.gitlens.graph.columnRefUngroup.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnRefUngroup.title%"
 			},
 			{
 				"command": "gitlens.graph.columnShaOff",
 				"title": "%command.gitlens.graph.columnShaOff.title%",
-				"category": "%command.category%",
 				"enablement": "webviewItemValue =~ /\\bcolumns:canHide\\b/"
 			},
 			{
 				"command": "gitlens.graph.columnShaOn",
-				"title": "%command.gitlens.graph.columnShaOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.columnShaOn.title%"
 			},
 			{
 				"command": "gitlens.graph.commitViaSCM",
-				"title": "%command.gitlens.graph.commitViaSCM.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.commitViaSCM.title%"
 			},
 			{
 				"command": "gitlens.graph.compareAncestryWithWorking",
-				"title": "%command.gitlens.graph.compareAncestryWithWorking.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.compareAncestryWithWorking.title%"
 			},
 			{
 				"command": "gitlens.graph.compareBranchWithHead",
 				"title": "%command.gitlens.graph.compareBranchWithHead.title%",
-				"category": "%command.category%",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.graph.compareSelectedCommits.multi",
 				"title": "%command.gitlens.graph.compareSelectedCommits.multi.title%",
-				"category": "%command.category%",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.graph.compareWithHead",
 				"title": "%command.gitlens.graph.compareWithHead.title%",
-				"category": "%command.category%",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.graph.compareWithMergeBase",
-				"title": "%command.gitlens.graph.compareWithMergeBase.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.compareWithMergeBase.title%"
 			},
 			{
 				"command": "gitlens.graph.compareWithUpstream",
-				"title": "%command.gitlens.graph.compareWithUpstream.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.compareWithUpstream.title%"
 			},
 			{
 				"command": "gitlens.graph.compareWithWorking",
 				"title": "%command.gitlens.graph.compareWithWorking.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-compare-ref-working)"
 			},
 			{
 				"command": "gitlens.graph.copy",
 				"title": "%command.gitlens.graph.copy.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyBranchName",
 				"title": "%command.gitlens.graph.copyBranchName.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyDeepLinkToBranch",
 				"title": "%command.gitlens.graph.copyDeepLinkToBranch.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyDeepLinkToCommit",
 				"title": "%command.gitlens.graph.copyDeepLinkToCommit.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyDeepLinkToRepo",
 				"title": "%command.gitlens.graph.copyDeepLinkToRepo.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyDeepLinkToTag",
 				"title": "%command.gitlens.graph.copyDeepLinkToTag.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyMessage",
 				"title": "%command.gitlens.graph.copyMessage.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyRemoteBranchUrl",
 				"title": "%command.gitlens.graph.copyRemoteBranchUrl.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyRemoteCommitUrl",
 				"title": "%command.gitlens.graph.copyRemoteCommitUrl.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyRemoteCommitUrl.multi",
 				"title": "%command.gitlens.graph.copyRemoteCommitUrl.multi.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copySha",
 				"title": "%command.gitlens.graph.copySha.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.copyWorktreePath",
 				"title": "%command.gitlens.graph.copyWorktreePath.title%",
-				"category": "%command.category%",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.graph.createPatch",
-				"title": "%command.gitlens.graph.createPatch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.createPatch.title%"
 			},
 			{
 				"command": "gitlens.graph.createTag",
 				"title": "%command.gitlens.graph.createTag.title%",
-				"category": "%command.category%",
 				"icon": "$(add)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.createWorktree",
 				"title": "%command.gitlens.graph.createWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(add)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.deleteBranch",
 				"title": "%command.gitlens.graph.deleteBranch.title%",
-				"category": "%command.category%",
 				"icon": "$(trash)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.deleteTag",
 				"title": "%command.gitlens.graph.deleteTag.title%",
-				"category": "%command.category%",
 				"icon": "$(trash)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.deleteWorktree",
 				"title": "%command.gitlens.graph.deleteWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(trash)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.dropCommits.multi",
 				"title": "%command.gitlens.graph.dropCommits.multi.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.fixupCommit",
 				"title": "%command.gitlens.graph.fixupCommit.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.focusTerminalWorktree",
 				"title": "%command.gitlens.graph.focusTerminalWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(target)"
 			},
 			{
 				"command": "gitlens.graph.followTerminalOff",
 				"title": "%command.gitlens.graph.followTerminalOff.title%",
-				"category": "%command.category%",
 				"icon": "$(terminal)"
 			},
 			{
 				"command": "gitlens.graph.followTerminalOn",
 				"title": "%command.gitlens.graph.followTerminalOn.title%",
-				"category": "%command.category%",
 				"icon": "$(terminal)"
 			},
 			{
 				"command": "gitlens.graph.hideLocalBranch",
-				"title": "%command.gitlens.graph.hideLocalBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.hideLocalBranch.title%"
 			},
 			{
 				"command": "gitlens.graph.hideRefGroup",
-				"title": "%command.gitlens.graph.hideRefGroup.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.hideRefGroup.title%"
 			},
 			{
 				"command": "gitlens.graph.hideRemote",
-				"title": "%command.gitlens.graph.hideRemote.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.hideRemote.title%"
 			},
 			{
 				"command": "gitlens.graph.hideRemoteBranch",
-				"title": "%command.gitlens.graph.hideRemoteBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.hideRemoteBranch.title%"
 			},
 			{
 				"command": "gitlens.graph.hideTag",
-				"title": "%command.gitlens.graph.hideTag.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.hideTag.title%"
 			},
 			{
 				"command": "gitlens.graph.mergeBranchInto",
 				"title": "%command.gitlens.graph.mergeBranchInto.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.modifyCommits",
 				"title": "%command.gitlens.graph.modifyCommits.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.modifyCommits.multi",
 				"title": "%command.gitlens.graph.modifyCommits.multi.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.openBranchOnRemote",
 				"title": "%command.gitlens.graph.openBranchOnRemote.title%",
-				"category": "%command.category%",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileDiffs",
 				"title": "%command.gitlens.graph.openChangedFileDiffs.title%",
-				"category": "%command.category%",
 				"icon": "$(diff-multiple)"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileDiffsIndividually",
-				"title": "%command.gitlens.graph.openChangedFileDiffsIndividually.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.openChangedFileDiffsIndividually.title%"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileDiffsWithMergeBase",
 				"title": "%command.gitlens.graph.openChangedFileDiffsWithMergeBase.title%",
-				"category": "%command.category%",
 				"icon": "$(diff-multiple)"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileDiffsWithWorking",
 				"title": "%command.gitlens.graph.openChangedFileDiffsWithWorking.title%",
-				"category": "%command.category%",
 				"icon": "$(diff-multiple)"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileDiffsWithWorkingIndividually",
-				"title": "%command.gitlens.graph.openChangedFileDiffsWithWorkingIndividually.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.openChangedFileDiffsWithWorkingIndividually.title%"
 			},
 			{
 				"command": "gitlens.graph.openChangedFileRevisions",
-				"title": "%command.gitlens.graph.openChangedFileRevisions.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.openChangedFileRevisions.title%"
 			},
 			{
 				"command": "gitlens.graph.openChangedFiles",
-				"title": "%command.gitlens.graph.openChangedFiles.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.openChangedFiles.title%"
 			},
 			{
 				"command": "gitlens.graph.openCommitOnRemote",
 				"title": "%command.gitlens.graph.openCommitOnRemote.title%",
-				"category": "%command.category%",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.graph.openCommitOnRemote.multi",
 				"title": "%command.gitlens.graph.openCommitOnRemote.multi.title%",
-				"category": "%command.category%",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.graph.openInWorktree",
 				"title": "%command.gitlens.graph.openInWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(window)"
 			},
 			{
 				"command": "gitlens.graph.openOnlyChangedFiles",
-				"title": "%command.gitlens.graph.openOnlyChangedFiles.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.openOnlyChangedFiles.title%"
 			},
 			{
 				"command": "gitlens.graph.pinBranchToEdge",
-				"title": "%command.gitlens.graph.pinBranchToEdge.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.pinBranchToEdge.title%"
 			},
 			{
 				"command": "gitlens.graph.pull",
 				"title": "%command.gitlens.graph.pull.title%",
-				"category": "%command.category%",
 				"icon": "$(repo-pull)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.push",
 				"title": "%command.gitlens.graph.push.title%",
-				"category": "%command.category%",
 				"icon": "$(repo-push)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.pushTag",
 				"title": "%command.gitlens.graph.pushTag.title%",
-				"category": "%command.category%",
 				"icon": "$(repo-push)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.pushToCommit",
 				"title": "%command.gitlens.graph.pushToCommit.title%",
-				"category": "%command.category%",
 				"icon": "$(repo-push)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.pushWithForce",
 				"title": "%command.gitlens.graph.pushWithForce.title%",
-				"category": "%command.category%",
 				"icon": "$(repo-force-push)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.rebaseOntoBranch",
 				"title": "%command.gitlens.graph.rebaseOntoBranch.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.rebaseOntoCommit",
 				"title": "%command.gitlens.graph.rebaseOntoCommit.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.rebaseOntoUpstream",
 				"title": "%command.gitlens.graph.rebaseOntoUpstream.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.refresh",
 				"title": "%command.gitlens.graph.refresh.title%",
-				"category": "%command.category%",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.graph.renameBranch",
 				"title": "%command.gitlens.graph.renameBranch.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.resetLayout",
-				"title": "%command.gitlens.graph.resetLayout.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.resetLayout.title%"
 			},
 			{
 				"command": "gitlens.graph.resetToCommit",
 				"title": "%command.gitlens.graph.resetToCommit.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.resetToTag",
 				"title": "%command.gitlens.graph.resetToTag.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-reset)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.resetToTip",
 				"title": "%command.gitlens.graph.resetToTip.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.resumeAgentSession",
 				"title": "%command.gitlens.graph.resumeAgentSession.title%",
-				"category": "%command.category%",
 				"icon": "$(robot)"
 			},
 			{
 				"command": "gitlens.graph.revealWorktreeInExplorer",
-				"title": "%command.gitlens.graph.revealWorktreeInExplorer.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.revealWorktreeInExplorer.title%"
 			},
 			{
 				"command": "gitlens.graph.revert",
 				"title": "%command.gitlens.graph.revert.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.rewordCommit",
 				"title": "%command.gitlens.graph.rewordCommit.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.saveAsDefaultLayout",
-				"title": "%command.gitlens.graph.saveAsDefaultLayout.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.saveAsDefaultLayout.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerLocalBranchOff",
-				"title": "%command.gitlens.graph.scrollMarkerLocalBranchOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerLocalBranchOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerLocalBranchOn",
-				"title": "%command.gitlens.graph.scrollMarkerLocalBranchOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerLocalBranchOn.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerPullRequestOff",
-				"title": "%command.gitlens.graph.scrollMarkerPullRequestOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerPullRequestOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerPullRequestOn",
-				"title": "%command.gitlens.graph.scrollMarkerPullRequestOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerPullRequestOn.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerRemoteBranchOff",
-				"title": "%command.gitlens.graph.scrollMarkerRemoteBranchOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerRemoteBranchOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerRemoteBranchOn",
-				"title": "%command.gitlens.graph.scrollMarkerRemoteBranchOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerRemoteBranchOn.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerStashOff",
-				"title": "%command.gitlens.graph.scrollMarkerStashOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerStashOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerStashOn",
-				"title": "%command.gitlens.graph.scrollMarkerStashOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerStashOn.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerTagOff",
-				"title": "%command.gitlens.graph.scrollMarkerTagOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerTagOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerTagOn",
-				"title": "%command.gitlens.graph.scrollMarkerTagOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerTagOn.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerWipOff",
-				"title": "%command.gitlens.graph.scrollMarkerWipOff.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerWipOff.title%"
 			},
 			{
 				"command": "gitlens.graph.scrollMarkerWipOn",
-				"title": "%command.gitlens.graph.scrollMarkerWipOn.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.scrollMarkerWipOn.title%"
 			},
 			{
 				"command": "gitlens.graph.sendFeedback",
 				"title": "%command.gitlens.graph.sendFeedback.title%",
-				"category": "%command.category%",
 				"icon": "$(feedback)"
 			},
 			{
 				"command": "gitlens.graph.setLaneDensityToCompact",
-				"title": "%command.gitlens.graph.setLaneDensityToCompact.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.setLaneDensityToCompact.title%"
 			},
 			{
 				"command": "gitlens.graph.setLaneDensityToExpanded",
-				"title": "%command.gitlens.graph.setLaneDensityToExpanded.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.setLaneDensityToExpanded.title%"
 			},
 			{
 				"command": "gitlens.graph.setStyleAuto",
 				"title": "%command.gitlens.graph.setStyleAuto.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-list-auto)",
 				"enablement": "config.gitlens.graph.style != auto"
 			},
 			{
 				"command": "gitlens.graph.setStyleList",
 				"title": "%command.gitlens.graph.setStyleList.title%",
-				"category": "%command.category%",
 				"icon": "$(list-flat)",
 				"enablement": "config.gitlens.graph.style != list"
 			},
 			{
 				"command": "gitlens.graph.setStyleTable",
 				"title": "%command.gitlens.graph.setStyleTable.title%",
-				"category": "%command.category%",
 				"icon": "$(table)",
 				"enablement": "config.gitlens.graph.style != table"
 			},
 			{
 				"command": "gitlens.graph.shareAsCloudPatch",
-				"title": "%command.gitlens.graph.shareAsCloudPatch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.shareAsCloudPatch.title%"
 			},
 			{
 				"command": "gitlens.graph.showLocalBranch",
-				"title": "%command.gitlens.graph.showLocalBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.showLocalBranch.title%"
 			},
 			{
 				"command": "gitlens.graph.showRemote",
-				"title": "%command.gitlens.graph.showRemote.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.showRemote.title%"
 			},
 			{
 				"command": "gitlens.graph.showRemoteBranch",
-				"title": "%command.gitlens.graph.showRemoteBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.showRemoteBranch.title%"
 			},
 			{
 				"command": "gitlens.graph.showTag",
-				"title": "%command.gitlens.graph.showTag.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.showTag.title%"
 			},
 			{
 				"command": "gitlens.graph.showTerminalWorktree",
 				"title": "%command.gitlens.graph.showTerminalWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.graph.simulate.signInGateVariant",
-				"title": "%command.gitlens.graph.simulate.signInGateVariant.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.simulate.signInGateVariant.title%"
 			},
 			{
 				"command": "gitlens.graph.soloBranch",
-				"title": "%command.gitlens.graph.soloBranch.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.soloBranch.title%"
 			},
 			{
 				"command": "gitlens.graph.soloBranch:views",
-				"title": "%command.gitlens.graph.soloBranch:views.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.soloBranch:views.title%"
 			},
 			{
 				"command": "gitlens.graph.soloTag",
-				"title": "%command.gitlens.graph.soloTag.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.soloTag.title%"
 			},
 			{
 				"command": "gitlens.graph.soloTag:views",
-				"title": "%command.gitlens.graph.soloTag:views.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.soloTag:views.title%"
 			},
 			{
 				"command": "gitlens.graph.split",
 				"title": "%command.gitlens.graph.split.title%",
-				"category": "%command.category%",
 				"icon": "$(split-horizontal)"
 			},
 			{
 				"command": "gitlens.graph.squashCommits.multi",
 				"title": "%command.gitlens.graph.squashCommits.multi.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.squashFixups",
 				"title": "%command.gitlens.graph.squashFixups.title%",
-				"category": "%command.category%",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.stageConflictCurrentChanges:graph",
 				"title": "%command.gitlens.graph.stageConflictCurrentChanges:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(reply)"
 			},
 			{
 				"command": "gitlens.graph.stageConflictIncomingChanges:graph",
 				"title": "%command.gitlens.graph.stageConflictIncomingChanges:graph.title%",
-				"category": "%command.category%",
 				"icon": "$(forward)"
 			},
 			{
 				"command": "gitlens.graph.startAgentSession",
 				"title": "%command.gitlens.graph.startAgentSession.title%",
-				"category": "%command.category%",
 				"icon": "$(robot)"
 			},
 			{
 				"command": "gitlens.graph.startAgentSessionWith",
 				"title": "%command.gitlens.graph.startAgentSessionWith.title%",
-				"category": "%command.category%",
 				"icon": "$(robot)"
 			},
 			{
 				"command": "gitlens.graph.switchToCommit",
 				"title": "%command.gitlens.graph.switchToCommit.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-switch)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.switchToEditorLayout",
 				"title": "%command.gitlens.graph.switchToEditorLayout.title%",
-				"category": "%command.category%",
 				"enablement": "config.gitlens.graph.layout != editor"
 			},
 			{
 				"command": "gitlens.graph.switchToPanelLayout",
 				"title": "%command.gitlens.graph.switchToPanelLayout.title%",
-				"category": "%command.category%",
 				"enablement": "config.gitlens.graph.layout != panel"
 			},
 			{
 				"command": "gitlens.graph.switchToTag",
 				"title": "%command.gitlens.graph.switchToTag.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-switch)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.undoCommit",
 				"title": "%command.gitlens.graph.undoCommit.title%",
-				"category": "%command.category%",
 				"icon": "$(discard)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.undoCommitOnWorktree",
 				"title": "%command.gitlens.graph.undoCommitOnWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(discard)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.unlockWorktree",
 				"title": "%command.gitlens.graph.unlockWorktree.title%",
-				"category": "%command.category%",
 				"icon": "$(unlock)",
 				"enablement": "!operationInProgress"
 			},
 			{
 				"command": "gitlens.graph.unpinBranchFromEdge",
-				"title": "%command.gitlens.graph.unpinBranchFromEdge.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.graph.unpinBranchFromEdge.title%"
 			},
 			{
 				"command": "gitlens.helpCenter",
@@ -8201,43 +7985,36 @@
 			{
 				"command": "gitlens.openFileHistoryInGraph",
 				"title": "%command.gitlens.openFileHistoryInGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:commitDetails",
 				"title": "%command.gitlens.openFileHistoryInGraph:commitDetails.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:editor",
 				"title": "%command.gitlens.openFileHistoryInGraph:editor.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:explorer",
 				"title": "%command.gitlens.openFileHistoryInGraph:explorer.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:graphDetails",
 				"title": "%command.gitlens.openFileHistoryInGraph:graphDetails.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:scm",
 				"title": "%command.gitlens.openFileHistoryInGraph:scm.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFileHistoryInGraph:views",
 				"title": "%command.gitlens.openFileHistoryInGraph:views.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
@@ -8299,31 +8076,26 @@
 			{
 				"command": "gitlens.openFolderHistoryInGraph",
 				"title": "%command.gitlens.openFolderHistoryInGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFolderHistoryInGraph:commitDetails",
 				"title": "%command.gitlens.openFolderHistoryInGraph:commitDetails.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFolderHistoryInGraph:explorer",
 				"title": "%command.gitlens.openFolderHistoryInGraph:explorer.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFolderHistoryInGraph:graphDetails",
 				"title": "%command.gitlens.openFolderHistoryInGraph:graphDetails.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.openFolderHistoryInGraph:scm",
 				"title": "%command.gitlens.openFolderHistoryInGraph:scm.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
@@ -8522,43 +8294,35 @@
 			},
 			{
 				"command": "gitlens.plus.cloudIntegrations.connect",
-				"title": "%command.gitlens.plus.cloudIntegrations.connect.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.cloudIntegrations.connect.title%"
 			},
 			{
 				"command": "gitlens.plus.cloudIntegrations.manage",
-				"title": "%command.gitlens.plus.cloudIntegrations.manage.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.cloudIntegrations.manage.title%"
 			},
 			{
 				"command": "gitlens.plus.hide",
-				"title": "%command.gitlens.plus.hide.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.hide.title%"
 			},
 			{
 				"command": "gitlens.plus.login",
-				"title": "%command.gitlens.plus.login.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.login.title%"
 			},
 			{
 				"command": "gitlens.plus.logout",
-				"title": "%command.gitlens.plus.logout.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.logout.title%"
 			},
 			{
 				"command": "gitlens.plus.manage",
-				"title": "%command.gitlens.plus.manage.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.manage.title%"
 			},
 			{
 				"command": "gitlens.plus.reactivateProTrial",
-				"title": "%command.gitlens.plus.reactivateProTrial.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.reactivateProTrial.title%"
 			},
 			{
 				"command": "gitlens.plus.referFriend",
-				"title": "%command.gitlens.plus.referFriend.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.referFriend.title%"
 			},
 			{
 				"command": "gitlens.plus.refreshRepositoryAccess",
@@ -8567,13 +8331,11 @@
 			},
 			{
 				"command": "gitlens.plus.restore",
-				"title": "%command.gitlens.plus.restore.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.restore.title%"
 			},
 			{
 				"command": "gitlens.plus.signUp",
-				"title": "%command.gitlens.plus.signUp.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.signUp.title%"
 			},
 			{
 				"command": "gitlens.plus.simulate.ai",
@@ -8587,13 +8349,11 @@
 			},
 			{
 				"command": "gitlens.plus.upgrade",
-				"title": "%command.gitlens.plus.upgrade.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.upgrade.title%"
 			},
 			{
 				"command": "gitlens.plus.validate",
-				"title": "%command.gitlens.plus.validate.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.plus.validate.title%"
 			},
 			{
 				"command": "gitlens.pruneRemote:graph",
@@ -8846,8 +8606,7 @@
 			},
 			{
 				"command": "gitlens.showAccountView",
-				"title": "%command.gitlens.showAccountView.title%",
-				"category": "%command.category%"
+				"title": "%command.gitlens.showAccountView.title%"
 			},
 			{
 				"command": "gitlens.showBranchesView",
@@ -8899,31 +8658,26 @@
 			{
 				"command": "gitlens.showGitHealth",
 				"title": "%command.gitlens.showGitHealth.title%",
-				"category": "%command.category%",
 				"icon": "$(heart)"
 			},
 			{
 				"command": "gitlens.showGraph",
 				"title": "%command.gitlens.showGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.showGraphPage",
 				"title": "%command.gitlens.showGraphPage.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.showGraphView",
 				"title": "%command.gitlens.showGraphView.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
 				"command": "gitlens.showInCommitGraph",
 				"title": "%command.gitlens.showInCommitGraph.title%",
-				"category": "%command.category%",
 				"icon": "$(gitlens-graph)"
 			},
 			{
@@ -10205,25 +9959,21 @@
 			{
 				"command": "gitlens.views.graph.openInNewWindow",
 				"title": "%command.gitlens.views.graph.openInNewWindow.title%",
-				"category": "%command.category%",
 				"icon": "$(empty-window)"
 			},
 			{
 				"command": "gitlens.views.graph.openInTab",
 				"title": "%command.gitlens.views.graph.openInTab.title%",
-				"category": "%command.category%",
 				"icon": "$(link-external)"
 			},
 			{
 				"command": "gitlens.views.graph.refresh",
 				"title": "%command.gitlens.views.graph.refresh.title%",
-				"category": "%command.category%",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.graph.sendFeedback",
 				"title": "%command.gitlens.views.graph.sendFeedback.title%",
-				"category": "%command.category%",
 				"icon": "$(feedback)"
 			},
 			{

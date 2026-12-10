@@ -1,5 +1,16 @@
 import type { ExtensionContext } from 'vscode';
-import { version as codeVersion, commands, env, ExtensionMode, l10n, LogLevel, Uri, window, workspace } from 'vscode';
+import {
+	version as codeVersion,
+	commands,
+	env,
+	ExtensionMode,
+	l10n,
+	LogLevel,
+	TabInputWebview,
+	Uri,
+	window,
+	workspace,
+} from 'vscode';
 import { isWeb } from '@env/platform.js';
 import { defaultResolver as envDefaultResolver } from '@env/resolver.js';
 import { setAbbreviatedShaLength } from '@gitlens/git/utils/revision.utils.js';
@@ -24,6 +35,7 @@ import type {
 import type { CreatePullRequestOnRemoteCommandArgs } from './commands/createPullRequestOnRemote.js';
 import type { OpenIssueOnRemoteCommandArgs } from './commands/openIssueOnRemote.js';
 import type { OpenPullRequestOnRemoteCommandArgs } from './commands/openPullRequestOnRemote.js';
+import { aiEnabled, commitGraphEnabled } from './constants.customization.js';
 import { trackableSchemes } from './constants.js';
 import { SyncedStorageKeys } from './constants.storage.js';
 import { Container } from './container.js';
@@ -206,14 +218,15 @@ export async function activate(context: ExtensionContext): Promise<GitLensApi | 
 
 	const container = Container.create(context, storage, prerelease, gitlensVersion, previousVersion);
 	once(container.onReady)(() => {
-		context.subscriptions.push(...registerCommands(container));
-		context.subscriptions.push(...registerResourceUsage(container));
-		registerBuiltInActionRunners(container);
-		registerPartnerActionRunners(context);
-
-		// Activate the Git Health service so its auto-tier maintenance pass + slowness counters start
-		// running (the getter is otherwise lazy). Gated internally on `gitlens.gitOptimizations.enabled`.
-		void container.gitHealth;
+		// Customization build: registering the command set + action runners is several hundred IPC
+		// round-trips and nothing can invoke them before the window finishes starting, so it is deferred
+		// to a macrotask — `activate()` resolves first and the wiring lands right behind it.
+		setTimeout(() => {
+			context.subscriptions.push(...registerCommands(container));
+			context.subscriptions.push(...registerResourceUsage(container));
+			registerBuiltInActionRunners(container);
+			registerPartnerActionRunners(context);
+		}, 0);
 
 		if (!workspace.isTrusted) {
 			context.subscriptions.push(
@@ -225,7 +238,11 @@ export async function activate(context: ExtensionContext): Promise<GitLensApi | 
 		}
 
 		void showWhatsNew(container, gitlensVersion, prerelease, previousVersion);
-		showMcp(container, gitlensVersion, previousVersion);
+		// Customization build: MCP (and the notice about it) is removed along with AI
+		if (aiEnabled) {
+			showMcp(container, gitlensVersion, previousVersion);
+		}
+		closeStaleGraphTabs();
 		void applyPendingLegacyViewHiding(container);
 
 		void storage.store(prerelease ? 'preVersion' : 'version', gitlensVersion).catch();
@@ -410,11 +427,30 @@ async function applyPendingLegacyViewHiding(container: Container): Promise<void>
 		// keyboard where it is; resolves as a harmless no-op if the Graph isn't available. Skipped for
 		// editor-layout profiles — not to avoid the webview (the reveal above already resolved it), but
 		// to avoid un-hiding or expanding a Graph pane they may have deliberately collapsed.
-		if (configuration.get('graph.layout') !== 'editor') {
+		// Customization build: there is no Graph view to land on, so this last step is skipped entirely
+		// (and the `graph.layout` setting no longer exists, so its old `!== 'editor'` test would always
+		// be true and fire a focus command that isn't registered).
+		if (commitGraphEnabled && configuration.get('graph.layout', undefined, 'editor') !== 'editor') {
 			await executeCoreCommand('gitlens.views.graph.focus', { preserveFocus: true });
 		}
 	} catch (ex) {
 		Logger.error(ex, 'applyPendingLegacyViewHiding');
+	}
+}
+
+/**
+ * Closes Commit Graph editor tabs left open by a previous install.
+ *
+ * This build no longer registers the graph's panel serializer, so such a tab can never be restored —
+ * VS Code would leave it behind as an unrestorable blank editor.
+ */
+function closeStaleGraphTabs(): void {
+	for (const group of window.tabGroups.all) {
+		for (const tab of group.tabs) {
+			if (tab.input instanceof TabInputWebview && tab.input.viewType === 'gitlens.graph') {
+				void window.tabGroups.close(tab);
+			}
+		}
 	}
 }
 

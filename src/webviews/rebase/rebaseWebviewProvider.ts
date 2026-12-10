@@ -23,6 +23,7 @@ import type { ContinueRebaseWithAiCommandArgs } from '../../commands/autoRebase.
 import type { DiffWithCommandArgs } from '../../commands/diffWith.js';
 import type { ResolveConflictsCommandArgs } from '../../commands/resolveConflicts.js';
 import type { GlWebviewCommandsOrCommandsWithSuffix } from '../../constants.commands.js';
+import { commitGraphEnabled } from '../../constants.customization.js';
 import type { RebaseEditorTelemetryContext } from '../../constants.telemetry.js';
 import type { Container } from '../../container.js';
 import { emojify } from '../../emojis.js';
@@ -718,6 +719,16 @@ export class RebaseWebviewProvider implements Disposable {
 
 	@debug()
 	private async onRecompose(): Promise<void> {
+		// Customization build: recompose opens in the Commit Graph, which is removed. Bail BEFORE the
+		// abort below — otherwise the user's rebase is thrown away and nothing takes its place.
+		if (!commitGraphEnabled) {
+			void window.showInformationMessage(
+				l10n.t('Recompose requires the Commit Graph, which has been removed from this build.'),
+			);
+
+			return;
+		}
+
 		this.host.sendTelemetryEvent('rebaseEditor/action/recompose', {
 			'context.session.duration': this.getSessionDuration(),
 		});
@@ -780,6 +791,20 @@ export class RebaseWebviewProvider implements Disposable {
 	@debug()
 	private async onShowConflicts(): Promise<void> {
 		this.host.sendTelemetryEvent('rebaseEditor/action/showConflicts');
+
+		// Customization build: without the Commit Graph there is no conflict surface to jump to — this
+		// tab already lists the conflicted steps, so re-focusing it would do nothing. Point the user at
+		// the places they can actually resolve the conflicts instead.
+		if (!commitGraphEnabled) {
+			void window.showInformationMessage(
+				l10n.t(
+					'Resolve the remaining conflicts in the editor or the Source Control view, then continue the rebase.',
+				),
+			);
+
+			return;
+		}
+
 		await showPausedOperationStatus(this.container, this.repoPath, {
 			fromRebaseEditor: true,
 			source: { source: 'rebaseEditor' },

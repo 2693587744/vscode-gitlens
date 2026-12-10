@@ -28,7 +28,7 @@ import { GitCodeLensController } from './codelens/codeLensController.js';
 import type { ToggleFileAnnotationCommandArgs } from './commands/toggleFileAnnotations.js';
 import type { DateSource, DateStyle, Mode } from './config.js';
 import type { GlCommands } from './constants.commands.js';
-import { aiEnabled, commitGraphEnabled } from './constants.customization.js';
+import { aiEnabled } from './constants.customization.js';
 import { extensionPrefix } from './constants.js';
 import { MarkdownContentProvider } from './documents/markdown.js';
 import { EventBus } from './eventBus.js';
@@ -55,8 +55,6 @@ import { ProductConfigProvider } from './plus/gk/productConfigProvider.js';
 import { ServerConnection } from './plus/gk/serverConnection.js';
 import { SubscriptionService } from './plus/gk/subscriptionService.js';
 import { UrlsProvider } from './plus/gk/urlsProvider.js';
-import { GraphFollowController } from './plus/graph/follow.js';
-import { GraphStatusBarController } from './plus/graph/statusbar.js';
 import { createIntegrationServiceContext } from './plus/integrations/host/context.js';
 import { KeplerService } from './plus/kepler/keplerService.js';
 import { EnrichmentService } from './plus/launchpad/enrichmentService.js';
@@ -86,11 +84,7 @@ import { Views } from './views/views.js';
 import { VirtualFileSystemService } from './virtual/virtualFileSystemService.js';
 import { VslsController } from './vsls/vsls.js';
 import { registerAllowedSignersWebviewPanel } from './webviews/allowedSigners/registration.js';
-import {
-	registerGraphCommandStubs,
-	registerGraphWebviewCommands,
-	registerGraphWebviewPanel,
-} from './webviews/plus/graph/registration.js';
+import { registerGraphCommandStubs } from './webviews/plus/graph/registration.js';
 import { registerPatchDetailsWebviewPanel } from './webviews/plus/patchDetails/registration.js';
 import {
 	registerTimelineWebviewCommands,
@@ -321,18 +315,11 @@ export class Container {
 		this._disposables.push(webviews);
 		this._disposables.push((this._views = new Views(this, webviews)));
 
-		// Customization build: with the Commit Graph removed there is no panel, view, status bar item, or
-		// terminal-follow controller to create — only inert command stubs, so the call sites that remain
-		// elsewhere (deep links, welcome page, commits view, terminal links) fail silently.
-		if (commitGraphEnabled) {
-			const graphPanels = registerGraphWebviewPanel(webviews);
-			this._disposables.push(graphPanels);
-			this._disposables.push(registerGraphWebviewCommands(this, graphPanels));
-			this._disposables.push(new GraphStatusBarController(this));
-			this._disposables.push(new GraphFollowController(this, graphPanels));
-		} else {
-			this._disposables.push(registerGraphCommandStubs());
-		}
+		// Customization build: the Commit Graph is removed outright — no panel, view, status bar item, or
+		// terminal-follow controller is ever created. Its commands stay registered as inert handlers so
+		// the callers that outlived the graph (deep links, welcome page, commits view, terminal links)
+		// explain themselves instead of failing with "command not found".
+		this._disposables.push(registerGraphCommandStubs());
 
 		const timelinePanels = registerTimelineWebviewPanel(webviews);
 		this._disposables.push(timelinePanels);

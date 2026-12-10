@@ -12,8 +12,16 @@ import type { DirectiveQuickPickItem } from '../../../../quickpicks/items/direct
 import { createDirectiveQuickPickItem, Directive } from '../../../../quickpicks/items/directive.js';
 
 export async function ensureAccount(container: Container, title: string, source: Source): Promise<boolean> {
-	// Customization build: accounts are removed, so nothing can require one
-	if (!accountsEnabled) return true;
+	// Customization build: accounts are removed, so nothing can require one. Cloud-backed callers
+	// (Cloud Patches, Launchpad pin/snooze, account-gated deep links) cannot work here — say so up
+	// front instead of letting them fail later at the network layer.
+	if (!accountsEnabled) {
+		void window.showInformationMessage(
+			l10n.t('{0}\n\nGitKraken accounts have been removed from this build.', title),
+		);
+
+		return false;
+	}
 
 	while (true) {
 		const subscription = await container.subscription.getSubscription();
@@ -78,7 +86,13 @@ export async function ensureAccountQuickPick(
 	silent?: boolean,
 ): Promise<boolean> {
 	// Customization build: accounts are removed, so nothing can require one
-	if (!accountsEnabled) return true;
+	if (!accountsEnabled) {
+		if (silent) return false;
+
+		void window.showInformationMessage(l10n.t('GitKraken accounts have been removed from this build.'));
+
+		return false;
+	}
 
 	while (true) {
 		const account = (await container.subscription.getSubscription()).account;

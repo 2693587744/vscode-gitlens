@@ -13,6 +13,7 @@ import type { InspectCommandArgs } from '../commands/inspect.js';
 import type { ShowQuickBranchHistoryCommandArgs } from '../commands/showQuickBranchHistory.js';
 import type { ShowQuickCommitCommandArgs } from '../commands/showQuickCommit.js';
 import type { GlCommands } from '../constants.commands.js';
+import { commitGraphEnabled } from '../constants.customization.js';
 import type { Container } from '../container.js';
 import type { GlRepository } from '../git/models/repository.js';
 import { getReferenceFromBranch, getReferenceFromTag } from '../git/utils/-webview/reference.utils.js';
@@ -158,7 +159,10 @@ export class GitTerminalLinkProvider implements Disposable, TerminalLinkProvider
 		)?.path;
 		if (!repoPath) return [];
 
-		const showIn = configuration.get('terminalLinks.showIn');
+		// Customization build: with the Commit Graph removed the `graph` target has nowhere to land, so
+		// remap it to Inspector — otherwise every commit/branch/range link silently does nothing
+		const configuredShowIn = configuration.get('terminalLinks.showIn');
+		const showIn = configuredShowIn === 'graph' && !commitGraphEnabled ? 'inspect' : configuredShowIn;
 
 		const key = `${repoPath}|${showIn}|${context.line}`;
 		const cached = this._cache.get(key);

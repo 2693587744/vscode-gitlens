@@ -804,7 +804,9 @@ export class AutoRebaseService implements Disposable {
 					editorEnv: messageEditor?.env,
 				}),
 			getStepTodoAction: () => this.getStepTodoEntry(svc).then(entry => entry?.action),
-			getConfidenceThreshold: () => configuration.get('ai.autoRebase.confidenceThreshold'),
+			// The setting itself is gone in this build, so keep its old default: `undefined` here makes
+			// every `confidence < threshold` comparison false, i.e. no result is ever flagged low-confidence
+			getConfidenceThreshold: () => configuration.get('ai.autoRebase.confidenceThreshold', undefined, 0.8),
 			getCustomInstructions: () =>
 				configuration.get('ai.resolveConflicts.customInstructions')?.trim() || undefined,
 			delay: wait,

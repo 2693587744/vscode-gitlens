@@ -1508,6 +1508,10 @@ export class SubscriptionService implements Disposable {
 	}
 
 	private getStoredSubscription(): Subscription | undefined {
+		// Customization build: accounts are removed, so a Pro subscription persisted by a previous install
+		// must not resurface — it would set `gitlens:plus` and light up plan/trial UI that no longer exists
+		if (!accountsEnabled) return undefined;
+
 		const storedSubscription = this.container.storage.get('premium:subscription');
 
 		let lastValidatedAt: number | undefined;
